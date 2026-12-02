@@ -1,0 +1,300 @@
+{
+ "design_rules_carried_in": [
+  "Wet rooms stacked in one zone on both floors (services strip + east wing) - one plumbing spine, pipe shaft with access panels",
+  "Puja ghar shares no wall with any toilet or bathroom",
+  "All three ground-floor bedrooms identical size (3.7 x 4.2 m) - equal rooms, no family politics",
+  "Staircase in its own lobby with a separate veranda door - first floor can live independently",
+  "First-floor family room has capped water/drain/power points - converts to a kitchen in a day if the family ever separates by floor",
+  "Cross-ventilation: veranda/balcony openings at the front (SE) line up with windows at the back (NW) in hall and bedrooms",
+  "Column grid is regular (~3.7-3.9 m bays) so the engineer can frame it simply and the 3rd floor can be added later",
+  "Detailing fix while drawing the full sheet: a 0.9 m entry passage beside the attached bath gives the grandparents' (and brother's) suite a proper door; parents'/cousin's bedroom opens off the wash lobby - a standard Nepali pattern; Shah's back room is storage/wardrobe via his bath, study desk sits in the family room",
+  "Dec 3 fix round (Shah approved, dining Option B - dining stays in the hall): privacy screen foyer inside the main door; door on the hall-to-corridor opening both floors; Shah suite gets an east-side LOBBY vestibule (bath narrows to 2.8 m, store 2.8 m, both with own doors, bath vents via the vestibule window wall); Shah bedroom door moved to the far end of the family-room wall with a screen pocket inside; central bath/WC vents are a shaft straight to the roof (exhaust fan) - no vent opens into any bedroom; water tank sits on the flat terrace over a wall line (engineer to verify)"
+ ],
+ "first_floor": [
+  {
+   "d": 4.5,
+   "fill": "stairs",
+   "name": "STAIR + LOBBY",
+   "sub": "arrives here - continues up to roof terrace",
+   "w": 4.4,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "d": 4.5,
+   "fill": "living",
+   "name": "FAMILY ROOM",
+   "sub": "future kitchen points capped in east wall - converts to full flat - study desk corner",
+   "w": 6.7,
+   "x": 4.4,
+   "y": 0.0
+  },
+  {
+   "d": 4.5,
+   "fill": "bed",
+   "name": "SHAH + WIFE",
+   "sub": "front-east suite, balcony door - entry door at far end with screen pocket for privacy",
+   "w": 3.9,
+   "x": 11.1,
+   "y": 0.0
+  },
+  {
+   "d": 2.1,
+   "fill": "wet",
+   "name": "SHAH BATH",
+   "sub": "ensuite - WC + shower + wash - vent via vestibule",
+   "w": 2.8,
+   "x": 11.1,
+   "y": 4.5
+  },
+  {
+   "d": 3.9,
+   "fill": "store",
+   "name": "SHAH STORE",
+   "sub": "wardrobe + storage - own door from the lobby",
+   "w": 2.8,
+   "x": 11.1,
+   "y": 6.6
+  },
+  {
+   "d": 1.8,
+   "fill": "store",
+   "name": "LINEN STORE",
+   "sub": "blankets / seasonal storage",
+   "w": 2.0,
+   "x": 0.0,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "hall",
+   "name": "ENTRY",
+   "sub": "passage to brother's room",
+   "w": 0.9,
+   "x": 2.0,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "wet",
+   "name": "BATH",
+   "sub": "common - stacked exactly over ground-floor bath",
+   "w": 2.4,
+   "x": 2.9,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "wet",
+   "name": "WC",
+   "sub": "common - separate toilet",
+   "w": 1.3,
+   "x": 5.3,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "wet",
+   "name": "WASH",
+   "sub": "basins - open wash area",
+   "w": 1.1,
+   "x": 6.6,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "hall",
+   "name": "CORRIDOR",
+   "sub": "to bedrooms",
+   "w": 3.4,
+   "x": 7.7,
+   "y": 4.5
+  },
+  {
+   "d": 4.2,
+   "fill": "bed",
+   "name": "BROTHER + WIFE",
+   "sub": "bedroom",
+   "w": 3.7,
+   "x": 0.0,
+   "y": 6.3
+  },
+  {
+   "d": 4.2,
+   "fill": "bed",
+   "name": "COUSIN + WIFE",
+   "sub": "bedroom",
+   "w": 3.7,
+   "x": 3.7,
+   "y": 6.3
+  },
+  {
+   "d": 4.2,
+   "fill": "bed",
+   "name": "DAUGHTER / GUEST",
+   "sub": "bedroom - later a child's room",
+   "w": 3.7,
+   "x": 7.4,
+   "y": 6.3
+  },
+  {
+   "d": 6.0,
+   "fill": "hall",
+   "name": "LOBBY",
+   "sub": "private vestibule to Shah bath + store",
+   "w": 1.1,
+   "x": 13.9,
+   "y": 4.5
+  }
+ ],
+ "ground_floor": [
+  {
+   "d": 4.5,
+   "fill": "stairs",
+   "name": "STAIR + LOBBY",
+   "sub": "own door from veranda - independent entry for upstairs + under-stair store",
+   "w": 4.4,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "d": 4.5,
+   "fill": "living",
+   "name": "LIVING HALL",
+   "sub": "baithak at west end - formal DINING zone at east end, seats 12-14 - privacy screen foyer inside the main door",
+   "w": 6.7,
+   "x": 4.4,
+   "y": 0.0
+  },
+  {
+   "d": 3.0,
+   "fill": "puja",
+   "name": "PUJA GHAR",
+   "sub": "dedicated - altar on east wall, morning window",
+   "w": 3.9,
+   "x": 11.1,
+   "y": 0.0
+  },
+  {
+   "d": 3.9,
+   "fill": "kitchen",
+   "name": "KITCHEN",
+   "sub": "fridge alcove by door, gas cage outside east wall",
+   "w": 3.9,
+   "x": 11.1,
+   "y": 3.0
+  },
+  {
+   "d": 2.1,
+   "fill": "wet",
+   "name": "LAUNDRY",
+   "sub": "washing machine + monsoon drying lines",
+   "w": 3.9,
+   "x": 11.1,
+   "y": 6.9
+  },
+  {
+   "d": 1.5,
+   "fill": "hall",
+   "name": "BACK LOBBY",
+   "sub": "back door to aangan + outdoor wash tap",
+   "w": 3.9,
+   "x": 11.1,
+   "y": 9.0
+  },
+  {
+   "d": 1.8,
+   "fill": "wet",
+   "name": "GP BATH",
+   "sub": "attached - WC + shower + wash",
+   "w": 2.0,
+   "x": 0.0,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "hall",
+   "name": "ENTRY",
+   "sub": "passage to grandparents' room",
+   "w": 0.9,
+   "x": 2.0,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "wet",
+   "name": "BATH",
+   "sub": "common - shower/bath room",
+   "w": 2.4,
+   "x": 2.9,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "wet",
+   "name": "WC",
+   "sub": "common - separate toilet",
+   "w": 1.3,
+   "x": 5.3,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "wet",
+   "name": "WASH",
+   "sub": "basins - open wash area",
+   "w": 1.1,
+   "x": 6.6,
+   "y": 4.5
+  },
+  {
+   "d": 1.8,
+   "fill": "hall",
+   "name": "CORRIDOR",
+   "sub": "to bedrooms + kitchen",
+   "w": 3.4,
+   "x": 7.7,
+   "y": 4.5
+  },
+  {
+   "d": 4.2,
+   "fill": "bed",
+   "name": "GRANDPARENTS",
+   "sub": "bedroom - barrier-free, attached bath",
+   "w": 3.7,
+   "x": 0.0,
+   "y": 6.3
+  },
+  {
+   "d": 4.2,
+   "fill": "bed",
+   "name": "FATHER + MOTHER",
+   "sub": "bedroom",
+   "w": 3.7,
+   "x": 3.7,
+   "y": 6.3
+  },
+  {
+   "d": 4.2,
+   "fill": "bed",
+   "name": "UNCLE + AUNT",
+   "sub": "bedroom",
+   "w": 3.7,
+   "x": 7.4,
+   "y": 6.3
+  }
+ ],
+ "house": {
+  "floor_to_floor_height": 3.35,
+  "floors": 2,
+  "future_floor_ready": true,
+  "main_block_depth": 10.5,
+  "main_block_width": 15.0,
+  "roof": "hybrid: sloped insulated roof + flat terrace section; stair continues to roof terrace",
+  "veranda_depth": 2.4
+ },
+ "note": "Structured data model: every room is a rectangle with exact position/size in metres. The 2D drawings are generated from this file, and the same file is the seed for the 3D model (walls extruded to floor height, roof added). Change a number here and both 2D and 3D update.",
+ "orientation": "Front of house faces south-east (road side). Plan drawn with front at bottom. Left edge = south-west side, right edge = north-east side, back = north-west (aangan side).",
+ "project": "Bishrampur house - floor plan concept v1",
+ "units": "metres"
+}
