@@ -181,11 +181,11 @@
 
       var scene = new THREE.Scene();
       var camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 300);
-      var TGT_HOME = new THREE.Vector3(7.5, 0, 4.1);
+      var TGT_HOME = new THREE.Vector3(7.5, 0, 4.9);
       // Fit the whole 15 m block + veranda in frame on narrow (portrait) screens
       // by pulling the home camera back along its offset as aspect shrinks.
       var fitFactor = Math.max(1, Math.min(1.95, 1.35 / (window.innerWidth / window.innerHeight)));
-      var CAM_HOME = new THREE.Vector3(7.5, 19.5 * fitFactor, 4.1 - 16.6 * fitFactor);
+      var CAM_HOME = new THREE.Vector3(7.5, 19.5 * fitFactor, 4.9 - 16.6 * fitFactor);
       camera.position.copy(CAM_HOME);
 
       var controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -208,7 +208,7 @@
       sun.shadow.camera.top = 17; sun.shadow.camera.bottom = -17;
       sun.shadow.camera.near = 2; sun.shadow.camera.far = 70;
       sun.shadow.bias = -0.0006;
-      sun.target.position.set(7.5, 0, 5);
+      sun.target.position.set(7.5, 0, 6);
       scene.add(sun); scene.add(sun.target);
       var fill = new THREE.DirectionalLight(0xdfeaf5, 0.35);
       fill.position.set(-14, 12, 16);
@@ -219,7 +219,7 @@
         new THREE.ShadowMaterial({ opacity: 0.16 })
       );
       shadowCatcher.rotation.x = -Math.PI / 2;
-      shadowCatcher.position.set(7.5, -0.34, 4);
+      shadowCatcher.position.set(7.5, -0.34, 5.5);
       shadowCatcher.receiveShadow = true;
       scene.add(shadowCatcher);
 
@@ -344,31 +344,35 @@
             { n: 'Stair + Lobby', x: 0, y: 0, w: 4.4, d: 4.5, k: 'stair', paint: GREIGE, fl: 'marble' },
             { n: 'Living Hall', x: 4.4, y: 0, w: 6.7, d: 4.5, k: 'living', paint: '#b3c6a8', fl: 'marble' },
             { n: 'Puja Ghar', x: 11.1, y: 0, w: 3.9, d: 3.0, k: 'puja', paint: '#d98e63', fl: 'puja' },
-            { n: 'Kitchen', x: 11.1, y: 3.0, w: 3.9, d: 3.9, k: 'kitchen', paint: '#7ba78f', fl: 'kitchen' },
-            { n: 'Laundry', x: 11.1, y: 6.9, w: 3.9, d: 2.1, k: 'laundry', paint: '#e8efec', fl: 'bath' },
-            { n: 'Back Lobby', x: 11.1, y: 9.0, w: 3.9, d: 1.5, k: 'lobby', paint: GREIGE, fl: 'marble' },
+            { n: 'Kitchen', x: 11.1, y: 3.0, w: 3.9, d: 4.5, k: 'kitchen', paint: '#7ba78f', fl: 'kitchen' },
+            { n: 'Laundry', x: 11.1, y: 7.5, w: 3.9, d: 2.4, k: 'laundry', paint: '#e8efec', fl: 'bath' },
+            { n: 'Back Lobby', x: 11.1, y: 9.9, w: 3.9, d: 2.1, k: 'lobby', paint: GREIGE, fl: 'marble' },
             { n: 'GP Bath', x: 0, y: 4.5, w: 2.0, d: 1.8, k: 'bath', paint: BATHWALL, fl: 'bath' },
             { n: 'Entry', x: 2.0, y: 4.5, w: 0.9, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
             { n: 'Bath', x: 2.9, y: 4.5, w: 2.4, d: 1.8, k: 'bath', paint: BATHWALL, fl: 'bath' },
             { n: 'WC', x: 5.3, y: 4.5, w: 1.3, d: 1.8, k: 'wc', paint: BATHWALL, fl: 'bath' },
             { n: 'Wash', x: 6.6, y: 4.5, w: 1.1, d: 1.8, k: 'wash', paint: BATHWALL, fl: 'bath' },
-            { n: 'Corridor', x: 7.7, y: 4.5, w: 3.4, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
-            { n: 'Grandparents', x: 0, y: 6.3, w: 3.7, d: 4.2, k: 'bed', paint: '#a9c0d6', fl: 'wood', fab: '#c65f3d' },
-            { n: 'Father + Mother', x: 3.7, y: 6.3, w: 3.7, d: 4.2, k: 'bed', paint: '#eccfc6', fl: 'wood', fab: '#2e7f76' },
-            { n: 'Uncle + Aunt', x: 7.4, y: 6.3, w: 3.7, d: 4.2, k: 'bed', paint: '#f0dda6', fl: 'wood', fab: '#d9a441' }
+            { n: 'Store', x: 7.7, y: 4.5, w: 2.2, d: 1.8, k: 'store', paint: '#ded7c9', fl: 'stone' },
+            { n: 'Passage', x: 9.9, y: 4.5, w: 1.2, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
+            { n: 'Corridor', x: 0, y: 6.3, w: 11.1, d: 1.5, k: 'lobby', paint: GREIGE, fl: 'marble' },
+            { n: 'Grandparents', x: 0, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#a9c0d6', fl: 'wood', fab: '#c65f3d' },
+            { n: 'Father + Mother', x: 3.7, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#eccfc6', fl: 'wood', fab: '#2e7f76' },
+            { n: 'Uncle + Aunt', x: 7.4, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#f0dda6', fl: 'wood', fab: '#d9a441' }
           ],
           doors: [
-            ['x', 0, 6.85, 7.90, 1], ['x', 0, 1.25, 2.15, 1], ['z', 4.4, 1.90, 2.80, 1],
-            ['z', 11.1, 1.10, 1.95, 1], ['z', 11.1, 3.75, 4.65, 1], ['x', 6.9, 12.90, 13.70, 1],
-            ['x', 9.0, 12.90, 13.70, 1], ['x', 10.5, 12.90, 13.80, 1], ['x', 4.5, 2.02, 2.88, 1],
-            ['x', 6.3, 2.02, 2.88, 1], ['x', 6.3, 0.60, 1.35, 1], ['x', 4.5, 4.05, 4.85, 1],
-            ['x', 4.5, 6.75, 7.65, 0], ['z', 6.6, 5.00, 5.70, 1], ['x', 6.3, 6.95, 7.85, 1],
-            ['x', 4.5, 10.10, 11.05, 1], ['x', 6.3, 9.40, 10.30, 1]
+            ['x', 0, 6.90, 8.10, 1], ['x', 0, 1.25, 2.15, 1], ['z', 4.4, 1.90, 2.80, 1],
+            ['z', 11.1, 1.10, 1.95, 1], ['z', 11.1, 3.70, 4.65, 1], ['x', 7.5, 12.90, 13.70, 1],
+            ['x', 9.9, 12.90, 13.70, 1], ['x', 12.0, 12.90, 13.80, 1], ['x', 4.5, 2.02, 2.88, 1],
+            ['x', 6.3, 2.02, 2.88, 1], ['x', 6.3, 0.55, 1.40, 1], ['x', 6.3, 4.02, 4.87, 1],
+            ['x', 6.3, 5.55, 6.25, 1], ['x', 6.3, 6.70, 7.60, 0], ['x', 4.5, 8.30, 9.15, 1],
+            ['x', 4.5, 10.05, 10.95, 1], ['x', 6.3, 10.05, 10.95, 1], ['x', 7.8, 0.60, 1.55, 1],
+            ['x', 7.8, 5.05, 6.00, 1], ['x', 7.8, 8.80, 9.75, 1]
           ],
           windows: [
             ['x', 0, 2.55, 3.75], ['x', 0, 5.15, 6.35], ['x', 0, 8.55, 9.75], ['x', 0, 12.55, 13.75],
-            ['x', 10.5, 1.15, 2.35], ['x', 10.5, 4.85, 6.05], ['x', 10.5, 8.55, 9.75],
-            ['z', 15, 0.85, 2.05], ['z', 15, 4.55, 5.75], ['z', 0, 7.55, 8.75]
+            ['x', 12, 1.15, 2.35], ['x', 12, 4.85, 6.05], ['x', 12, 8.55, 9.75],
+            ['z', 15, 0.85, 2.05], ['z', 15, 4.55, 5.75], ['z', 15, 10.20, 11.20],
+            ['z', 0, 9.30, 10.50], ['z', 0, 6.75, 7.65]
           ],
           verandaName: 'Veranda'
         },
@@ -378,31 +382,34 @@
             { n: 'Stair + Lobby', x: 0, y: 0, w: 4.4, d: 4.5, k: 'stair', paint: GREIGE, fl: 'marble' },
             { n: 'Family Room', x: 4.4, y: 0, w: 6.7, d: 4.5, k: 'family', paint: '#9dbb92', fl: 'marble' },
             { n: 'Shah + Wife', x: 11.1, y: 0, w: 3.9, d: 4.5, k: 'bed', paint: '#bfc9d2', fl: 'wood', fab: '#c65f3d' },
-            { n: 'Shah Bath', x: 11.1, y: 4.5, w: 2.8, d: 2.1, k: 'bath', paint: BATHWALL, fl: 'bath' },
-            { n: 'Shah Store', x: 11.1, y: 6.6, w: 2.8, d: 3.9, k: 'store', paint: '#ded7c9', fl: 'stone' },
-            { n: 'Lobby', x: 13.9, y: 4.5, w: 1.1, d: 6.0, k: 'lobby', paint: GREIGE, fl: 'marble' },
+            { n: 'Shah Bath', x: 11.1, y: 4.5, w: 2.8, d: 2.4, k: 'bath', paint: BATHWALL, fl: 'bath' },
+            { n: 'Shah Store', x: 11.1, y: 6.9, w: 2.8, d: 5.1, k: 'store', paint: '#ded7c9', fl: 'stone' },
+            { n: 'Lobby', x: 13.9, y: 4.5, w: 1.1, d: 7.5, k: 'lobby', paint: GREIGE, fl: 'marble' },
             { n: 'Linen Store', x: 0, y: 4.5, w: 2.0, d: 1.8, k: 'store', paint: '#ded7c9', fl: 'stone' },
             { n: 'Entry', x: 2.0, y: 4.5, w: 0.9, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
             { n: 'Bath', x: 2.9, y: 4.5, w: 2.4, d: 1.8, k: 'bath', paint: BATHWALL, fl: 'bath' },
             { n: 'WC', x: 5.3, y: 4.5, w: 1.3, d: 1.8, k: 'wc', paint: BATHWALL, fl: 'bath' },
             { n: 'Wash', x: 6.6, y: 4.5, w: 1.1, d: 1.8, k: 'wash', paint: BATHWALL, fl: 'bath' },
-            { n: 'Corridor', x: 7.7, y: 4.5, w: 3.4, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
-            { n: 'Brother + Wife', x: 0, y: 6.3, w: 3.7, d: 4.2, k: 'bed', paint: '#cde4cf', fl: 'wood', fab: '#2e7f76' },
-            { n: 'Cousin + Wife', x: 3.7, y: 6.3, w: 3.7, d: 4.2, k: 'bed', paint: '#f5dbc2', fl: 'wood', fab: '#d9a441' },
-            { n: 'Daughter / Guest', x: 7.4, y: 6.3, w: 3.7, d: 4.2, k: 'bed', paint: '#cdc7d6', fl: 'wood', fab: '#8a97a5' }
+            { n: 'Store', x: 7.7, y: 4.5, w: 2.2, d: 1.8, k: 'store', paint: '#ded7c9', fl: 'stone' },
+            { n: 'Passage', x: 9.9, y: 4.5, w: 1.2, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
+            { n: 'Corridor', x: 0, y: 6.3, w: 11.1, d: 1.5, k: 'lobby', paint: GREIGE, fl: 'marble' },
+            { n: 'Brother + Wife', x: 0, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#cde4cf', fl: 'wood', fab: '#2e7f76' },
+            { n: 'Cousin + Wife', x: 3.7, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#f5dbc2', fl: 'wood', fab: '#d9a441' },
+            { n: 'Daughter / Guest', x: 7.4, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#cdc7d6', fl: 'wood', fab: '#8a97a5' }
           ],
           doors: [
             ['x', 0, 1.25, 2.15, 1], ['x', 0, 6.85, 7.85, 1], ['x', 0, 12.50, 13.40, 1],
             ['z', 4.4, 1.90, 2.80, 1], ['z', 11.1, 3.30, 4.20, 1], ['x', 4.5, 14.05, 14.85, 1],
-            ['z', 13.9, 5.15, 5.95, 1], ['z', 13.9, 8.30, 9.10, 1], ['x', 4.5, 2.02, 2.88, 1],
-            ['x', 6.3, 2.02, 2.88, 1], ['x', 4.5, 4.05, 4.85, 1], ['x', 4.5, 6.75, 7.65, 0],
-            ['z', 6.6, 5.00, 5.70, 1], ['x', 6.3, 6.95, 7.85, 1], ['x', 4.5, 10.10, 11.05, 1],
-            ['x', 6.3, 9.40, 10.30, 1]
+            ['z', 13.9, 5.30, 6.10, 1], ['z', 13.9, 8.60, 9.40, 1], ['x', 4.5, 0.55, 1.35, 1],
+            ['x', 4.5, 2.02, 2.88, 1], ['x', 6.3, 2.02, 2.88, 1], ['x', 6.3, 4.02, 4.87, 1],
+            ['x', 6.3, 5.55, 6.25, 1], ['x', 6.3, 6.70, 7.60, 0], ['x', 4.5, 8.30, 9.15, 1],
+            ['x', 4.5, 10.05, 10.95, 1], ['x', 6.3, 10.05, 10.95, 1], ['x', 7.8, 0.60, 1.55, 1],
+            ['x', 7.8, 5.05, 6.00, 1], ['x', 7.8, 8.80, 9.75, 1]
           ],
           windows: [
             ['x', 0, 2.55, 3.75], ['x', 0, 5.15, 6.35], ['x', 0, 8.55, 9.75], ['x', 0, 13.60, 14.50],
-            ['x', 10.5, 1.15, 2.35], ['x', 10.5, 4.85, 6.05], ['x', 10.5, 8.55, 9.75], ['x', 10.5, 11.85, 13.05],
-            ['z', 15, 1.15, 2.35], ['z', 15, 7.55, 8.75], ['z', 0, 7.55, 8.75]
+            ['x', 12, 1.15, 2.35], ['x', 12, 4.85, 6.05], ['x', 12, 8.55, 9.75], ['x', 12, 11.85, 13.05],
+            ['z', 15, 1.15, 2.35], ['z', 15, 8.50, 9.70], ['z', 0, 9.30, 10.50], ['z', 0, 6.75, 7.65]
           ],
           verandaName: 'Balcony'
         }
@@ -498,7 +505,7 @@
         data.rooms.forEach(function (r) {
           var x0 = r.x, x1 = r.x + r.w, z0 = r.y, z1 = r.y + r.d;
           buildEdge(g, colliders, data, 'x', z0, x0, x1, +1, r.paint, Math.abs(z0) < 0.01, opts);
-          buildEdge(g, colliders, data, 'x', z1, x0, x1, -1, r.paint, Math.abs(z1 - 10.5) < 0.01, opts);
+          buildEdge(g, colliders, data, 'x', z1, x0, x1, -1, r.paint, Math.abs(z1 - 12) < 0.01, opts);
           buildEdge(g, colliders, data, 'z', x0, z0, z1, +1, r.paint, Math.abs(x0) < 0.01, opts);
           buildEdge(g, colliders, data, 'z', x1, z0, z1, -1, r.paint, Math.abs(x1 - 15) < 0.01, opts);
         });
@@ -672,26 +679,26 @@
               B(g, 13.2, 1.5, 0.8, 0.8, 0.06, 0, M('#c65f3d', 1), false);          // floor cushion
               break;
             case 'kitchen':
-              B(g, 14.62, 4.95, 0.62, 3.6, 0.88, 0, M('#1e4d3a', 0.6));            // east counter run
-              B(g, 14.62, 4.95, 0.66, 3.64, 0.05, 0.88, M('#f7f5ef', 0.35));
-              B(g, 12.8, 6.58, 3.0, 0.62, 0.88, 0, M('#1e4d3a', 0.6));             // back counter (L)
-              B(g, 12.8, 6.58, 3.04, 0.66, 0.05, 0.88, M('#f7f5ef', 0.35));
-              B(g, 14.62, 4.3, 0.5, 0.55, 0.02, 0.94, M('#2c2f33', 0.4));          // stove top
+              B(g, 14.62, 5.25, 0.62, 4.2, 0.88, 0, M('#1e4d3a', 0.6));            // east counter run
+              B(g, 14.62, 5.25, 0.66, 4.24, 0.05, 0.88, M('#f7f5ef', 0.35));
+              B(g, 12.8, 7.18, 3.0, 0.62, 0.88, 0, M('#1e4d3a', 0.6));             // back counter (L)
+              B(g, 12.8, 7.18, 3.04, 0.66, 0.05, 0.88, M('#f7f5ef', 0.35));
+              B(g, 14.62, 4.6, 0.5, 0.55, 0.02, 0.94, M('#2c2f33', 0.4));          // stove top
               [[-0.13, -0.13], [0.13, -0.13], [-0.13, 0.13], [0.13, 0.13]].forEach(function (o) {
-                cyl(g, 14.62 + o[0], 4.3 + o[1], 0.075, 0.015, 0.96, M('#101214', 0.4), 14);
+                cyl(g, 14.62 + o[0], 4.6 + o[1], 0.075, 0.015, 0.96, M('#101214', 0.4), 14);
               });
-              B(g, 12.6, 6.58, 0.62, 0.44, 0.1, 0.82, M('#c9ced2', 0.3, { metalness: 0.6 })); // sink
-              cyl(g, 12.6, 6.32, 0.025, 0.3, 0.93, M('#b9c0c4', 0.3, { metalness: 0.7 }));
+              B(g, 12.6, 7.18, 0.62, 0.44, 0.1, 0.82, M('#c9ced2', 0.3, { metalness: 0.6 })); // sink
+              cyl(g, 12.6, 6.92, 0.025, 0.3, 0.93, M('#b9c0c4', 0.3, { metalness: 0.7 }));
               B(g, 11.55, 3.45, 0.78, 0.72, WALL_H, 0, M('#eef0ee', 0.35));        // fridge
               B(g, 11.98, 3.45, 0.03, 0.5, 0.06, 0.95, M('#b9c0c4', 0.4), false);
-              cyl(g, 13.9, 6.45, 0.16, 0.55, 0, M('#c65f3d', 0.6));                // gas cylinder
-              person(g, 13.6, 4.7, 1.68, '#d9a441');
+              cyl(g, 13.9, 7.05, 0.16, 0.55, 0, M('#c65f3d', 0.6));                // gas cylinder
+              person(g, 13.6, 5.2, 1.68, '#d9a441');
               break;
             case 'laundry':
-              B(g, 11.5, 7.35, 0.62, 0.6, 0.85, 0, M('#f2f3f1', 0.4));             // washing machine
-              cyl(g, 11.5, 7.06, 0.19, 0.05, 0.32, M('#3c4a4e', 0.3)).rotation.x = Math.PI / 2;
-              cyl(g, 12.25, 7.35, 0.17, 0.3, 0, M('#2e7f76', 0.7));                // bucket
-              shelfUnit(g, 13.9, 8.78, true, 1.7);
+              B(g, 11.5, 7.95, 0.62, 0.6, 0.85, 0, M('#f2f3f1', 0.4));             // washing machine
+              cyl(g, 11.5, 7.66, 0.19, 0.05, 0.32, M('#3c4a4e', 0.3)).rotation.x = Math.PI / 2;
+              cyl(g, 12.25, 7.95, 0.17, 0.3, 0, M('#2e7f76', 0.7));                // bucket
+              shelfUnit(g, 13.9, 9.68, true, 1.7);
               break;
             case 'bath':
               wcUnit(g, r.x + 0.42, r.y + r.d - 0.35);
@@ -731,9 +738,9 @@
           // Shah + Wife entry-pocket screen (bamboo), inside the room at x=12.3, z 2.6–4.4
           B(g, 12.3, 3.5, 0.05, 1.8, 1.8, 0, M('#dcbd8a', 0.85));
           for (var s2 = 0; s2 < 6; s2++) B(g, 12.3, 2.72 + s2 * 0.32, 0.07, 0.05, 1.8, 0, M('#c8a468', 0.85), false);
-          person(g, 1.9, 7.8, 1.72, '#c65f3d'); // brother's room figure
+          person(g, 1.9, 9.3, 1.72, '#c65f3d'); // brother's room figure
         }
-        if (floorKey === 'ground') person(g, 2.2, 7.85, 1.65, '#8a97a5'); // grandparents' room figure
+        if (floorKey === 'ground') person(g, 2.2, 9.3, 1.65, '#8a97a5'); // grandparents' room figure
       }
 
       /* ============ floor assembly ============ */
@@ -742,7 +749,7 @@
         var g = new THREE.Group();
         var colliders = [];
         // main slab + room floors
-        B(g, 7.5, 5.25, 15.3, 10.8, 0.3, -0.3, M('#e3ddd0', 0.9)).castShadow = false;
+        B(g, 7.5, 6.0, 15.3, 12.3, 0.3, -0.3, M('#e3ddd0', 0.9)).castShadow = false;
         data.rooms.forEach(function (r) {
           var tex = FLOOR_TEX[r.fl].clone();
           tex.needsUpdate = true;
@@ -755,9 +762,9 @@
         buildWalls(g, colliders, data);
         furnish(g, data, floorKey);
         // vent shaft (services strip, bath/WC corner) — rises above wall height
-        B(g, 6.22, 6.05, 0.75, 0.5, 2.3, 0, M('#9aa0a2', 0.8));
-        B(g, 6.22, 6.05, 0.8, 0.55, 0.06, 2.3, M('#7e8588', 0.8));
-        colliders.push({ x0: 5.85, x1: 6.6, z0: 5.8, z1: 6.3 });
+        B(g, 5.52, 5.05, 0.45, 0.5, 2.3, 0, M('#9aa0a2', 0.8));
+        B(g, 5.52, 5.05, 0.5, 0.55, 0.06, 2.3, M('#7e8588', 0.8));
+        colliders.push({ x0: 5.3, x1: 5.75, z0: 4.8, z1: 5.3 });
         // privacy screens block walking too
         if (floorKey === 'ground') colliders.push({ x0: 6.35, x1: 8.4, z0: 1.55, z1: 1.65 });
         else colliders.push({ x0: 12.25, x1: 12.35, z0: 2.6, z1: 4.4 });
@@ -783,7 +790,7 @@
         colliders.push({ x0: -0.08, x1: 0.14, z0: -2.4, z1: 0 });
         colliders.push({ x0: 14.86, x1: 15.08, z0: -2.4, z1: 0 });
         // front steps outside main door + stair-lobby door
-        B(g, 7.37, -0.55, 1.3, 0.42, 0.05, -0.06, M('#d8d2c2', 0.8), false);
+        B(g, 7.5, -0.55, 1.3, 0.42, 0.05, -0.06, M('#d8d2c2', 0.8), false);
         B(g, 1.7, -0.55, 1.15, 0.42, 0.05, -0.06, M('#d8d2c2', 0.8), false);
         // labels
         if (labelRenderer) {
@@ -845,7 +852,7 @@
         var g = new THREE.Group();
         g.position.y = baseY;
         var dummy = [];
-        B(g, 7.5, 5.25, 15.3, 10.8, 0.3, -0.3, M('#e3ddd0', 0.9)).castShadow = false;   // slab / ceiling below
+        B(g, 7.5, 6.0, 15.3, 12.3, 0.3, -0.3, M('#e3ddd0', 0.9)).castShadow = false;   // slab / ceiling below
         data.rooms.forEach(function (r) {
           var tex = FLOOR_TEX[r.fl].clone();
           tex.needsUpdate = true;
@@ -854,7 +861,7 @@
           B(g, r.x + r.w / 2, r.y + r.d / 2, r.w, r.d, 0.03, 0, fm, false);
         });
         buildWalls(g, dummy, data, { h: FULL_H, full: true });
-        B(g, 6.22, 6.05, 0.75, 0.5, FULL_H, 0, M('#9aa0a2', 0.8));                      // vent shaft rises full height
+        B(g, 5.52, 5.05, 0.45, 0.5, FULL_H, 0, M('#9aa0a2', 0.8));                      // vent shaft rises full height
         // veranda (ground) / balcony (first): slab, stone floor, full-height columns
         var isFirst = floorKey === 'first';
         B(g, 7.5, -1.2, 15.3, 2.7, 0.24, isFirst ? -0.24 : -0.3, M('#e3ddd0', 0.9)).castShadow = false;
@@ -873,7 +880,7 @@
             for (var bz = -2.2; bz < -0.2; bz += 0.62) B(g, x, bz, 0.04, 0.04, 0.9, 0, M('#8a6f47', 0.7), false);
           });
         } else { // front steps down from the veranda, at the main door and the stair-lobby door
-          [7.37, 1.7].forEach(function (x) {
+          [7.5, 1.7].forEach(function (x) {
             B(g, x, -2.62, 1.3, 0.5, 0.14, -0.44, M('#d8d2c2', 0.8), false);
             B(g, x, -2.86, 1.3, 0.5, 0.14, -0.58, M('#cfc8b8', 0.8), false);
           });
@@ -892,8 +899,8 @@
       var fullGroup = (function buildFullHouse() {
         var g = new THREE.Group();
         // ground: lawn, plinth, approach path
-        B(g, 7.5, 4.0, 36, 27, 0.1, -0.8, M('#a8bf97', 1), false).receiveShadow = true;
-        B(g, 7.5, 5.25, 15.7, 11.2, 0.42, -0.72, M('#cfc8b8', 0.9));
+        B(g, 7.5, 5.0, 36, 30, 0.1, -0.8, M('#a8bf97', 1), false).receiveShadow = true;
+        B(g, 7.5, 6.0, 15.7, 12.7, 0.42, -0.72, M('#cfc8b8', 0.9));
         B(g, 7.5, -1.2, 15.7, 2.9, 0.42, -0.72, M('#cfc8b8', 0.9));
         B(g, 7.37, -5.2, 1.7, 4.6, 0.06, -0.72, M('#ded9cd', 0.9), false);
         g.add(buildFullFloor(FLOORS.ground, 'ground', 0));
@@ -901,29 +908,29 @@
         /* ---- roof assembly (base = ROOF_Y) ---- */
         var roof = new THREE.Group();
         g.add(roof);
-        B(roof, 7.5, 4.05, 15.5, 13.2, 0.18, ROOF_Y - 0.18, M('#e8e2d4', 0.85));        // ceiling slab over house + balcony
+        B(roof, 7.5, 4.8, 15.5, 14.7, 0.18, ROOF_Y - 0.18, M('#e8e2d4', 0.85));        // ceiling slab over house + balcony
         var ttex = texStone.clone(); ttex.needsUpdate = true; ttex.repeat.set(12, 6);
-        B(roof, 7.5, 1.32, 15.5, 7.75, 0.04, ROOF_Y, new THREE.MeshStandardMaterial({ map: ttex, roughness: 0.7 }), false); // terrace floor, front portion
-        var ptex = texStone.clone(); ptex.needsUpdate = true; ptex.repeat.set(3.4, 4.2);
-        B(roof, 13.12, 7.92, 4.25, 5.45, 0.04, ROOF_Y, new THREE.MeshStandardMaterial({ map: ptex, roughness: 0.7 }), false); // east flat pad (tank)
+        B(roof, 7.5, 1.4, 15.5, 7.6, 0.04, ROOF_Y, new THREE.MeshStandardMaterial({ map: ttex, roughness: 0.7 }), false); // terrace floor, front portion
+        var ptex = texStone.clone(); ptex.needsUpdate = true; ptex.repeat.set(3.4, 5.4);
+        B(roof, 13.12, 8.6, 4.25, 6.8, 0.04, ROOF_Y, new THREE.MeshStandardMaterial({ map: ptex, roughness: 0.7 }), false); // east flat pad (tank)
         // parapet around the flat sections, with a cap
         function parapet(cx, cz, w, d) {
           B(roof, cx, cz, w, d, 0.85, ROOF_Y, M(EXT_WHITE, 0.95));
           B(roof, cx, cz, w === 0.14 ? 0.22 : w, d === 0.14 ? 0.22 : d, 0.07, ROOF_Y + 0.85, M(SILL, 0.7), false);
         }
         parapet(7.5, -2.48, 15.5, 0.14);            // front, over the balcony
-        parapet(-0.08, 1.32, 0.14, 7.75);           // west, front portion
-        parapet(15.08, 4.05, 0.14, 13.2);           // east, full depth (tank side)
-        parapet(13.12, 10.58, 4.25, 0.14);          // back, east pad only
+        parapet(-0.08, 1.4, 0.14, 7.6);             // west, front portion
+        parapet(15.08, 4.8, 0.14, 14.7);            // east, full depth (tank side)
+        parapet(13.12, 12.08, 4.25, 0.14);          // back, east pad only
         // sloped roof over the back portion (west of the tank pad): gable, ridge along x
         var roofMat = M('#9e5f43', 0.85);
-        var slopeLen = Math.hypot(2.9, 1.73) + 0.35, slopeAng = Math.atan2(1.73, 2.9);
-        slopeSlab(roof, 5.5, 6.5, ROOF_Y + 0.79, 11.6, slopeLen, -slopeAng, roofMat);   // front slope
-        slopeSlab(roof, 5.5, 9.4, ROOF_Y + 0.79, 11.6, slopeLen, slopeAng, roofMat);    // back slope
-        B(roof, 5.5, 7.95, 11.6, 0.34, 0.13, ROOF_Y + 1.68, M('#7e4a34', 0.8));         // ridge cap
+        var slopeLen = Math.hypot(3.4, 1.73) + 0.35, slopeAng = Math.atan2(1.73, 3.4);
+        slopeSlab(roof, 5.5, 6.9, ROOF_Y + 0.79, 11.6, slopeLen, -slopeAng, roofMat);   // front slope
+        slopeSlab(roof, 5.5, 10.3, ROOF_Y + 0.79, 11.6, slopeLen, slopeAng, roofMat);    // back slope
+        B(roof, 5.5, 8.6, 11.6, 0.34, 0.13, ROOF_Y + 1.68, M('#7e4a34', 0.8));         // ridge cap
         // gable end walls (warm white triangles)
         var gShape = new THREE.Shape();
-        gShape.moveTo(5.05, ROOF_Y); gShape.lineTo(10.85, ROOF_Y); gShape.lineTo(7.95, ROOF_Y + 1.73); gShape.closePath();
+        gShape.moveTo(5.2, ROOF_Y); gShape.lineTo(12.0, ROOF_Y); gShape.lineTo(8.6, ROOF_Y + 1.73); gShape.closePath();
         var gMat = new THREE.MeshStandardMaterial({ color: EXT_WHITE, roughness: 0.95, side: THREE.DoubleSide });
         [-0.28, 11.28].forEach(function (gx) {
           var gm = new THREE.Mesh(new THREE.ShapeGeometry(gShape), gMat);
@@ -948,7 +955,7 @@
       mirror.add(fullGroup);
       fullGroup.visible = false;
       // Full House portrait framing: further back, ~30° tilt, target at mid-height
-      var FULL_TGT = new THREE.Vector3(7.5, 3.1, 3.4);
+      var FULL_TGT = new THREE.Vector3(7.5, 3.1, 4.2);
       var FULL_CAM = FULL_TGT.clone().add(new THREE.Vector3(11.5, 12.5, -21).multiplyScalar(Math.min(fitFactor, 1.45)));
 
       /* ============ walkable character ============ */
@@ -1176,7 +1183,7 @@
             var sp = 1.2 * Math.min(mag, 1) * dt;
             moveChar(mx / ml * sp, mz / ml * sp);
             char.x = Math.max(0.24, Math.min(14.76, char.x));
-            char.z = Math.max(-2.14, Math.min(10.26, char.z));
+            char.z = Math.max(-2.14, Math.min(11.76, char.z));
             var targetAngle = Math.atan2(mx, mz);
             var diff = targetAngle - char.angle;
             while (diff > Math.PI) diff -= Math.PI * 2;
