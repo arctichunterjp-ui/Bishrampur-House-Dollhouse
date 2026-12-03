@@ -352,12 +352,12 @@
             { n: 'Wash', x: 6.6, y: 4.5, w: 1.1, d: 1.8, k: 'wash', paint: BATHWALL, fl: 'bath' },
             { n: 'Store', x: 7.7, y: 4.5, w: 2.2, d: 1.8, k: 'store', paint: '#ded7c9', fl: 'stone' },
             { n: 'Passage', x: 9.9, y: 4.5, w: 1.2, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
-            { n: 'Corridor', x: 0, y: 6.3, w: 13.3, d: 1.5, k: 'lobby', paint: GREIGE, fl: 'marble' },
+            { n: 'Corridor', x: 0, y: 6.3, w: 15.0, d: 1.5, k: 'lobby', paint: GREIGE, fl: 'marble' },
             { n: 'Grandparents', x: 0, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#a9c0d6', fl: 'wood', fab: '#c65f3d' },
             { n: 'Father + Mother', x: 3.7, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#eccfc6', fl: 'wood', fab: '#2e7f76' },
             { n: 'Uncle + Aunt', x: 7.4, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#f0dda6', fl: 'wood', fab: '#d9a441' },
-            { n: 'Bedroom 4', x: 11.1, y: 7.8, w: 3.9, d: 4.2, k: 'bed', paint: '#cfd8c3', fl: 'wood', fab: '#5f7d95' },
-            { n: 'Laundry', x: 13.3, y: 6.3, w: 1.7, d: 1.5, k: 'laundry', paint: '#e8efec', fl: 'bath' }
+            { n: 'Bedroom 4', x: 11.1, y: 7.8, w: 2.8, d: 4.2, k: 'bed', paint: '#cfd8c3', fl: 'wood', fab: '#5f7d95' },
+            { n: 'Laundry', x: 13.9, y: 7.8, w: 1.1, d: 4.2, k: 'laundry', paint: '#e8efec', fl: 'bath' }
           ],
           doors: [
             ['x', 0, 6.90, 8.10, 1], ['x', 0, 1.25, 2.15, 1], ['z', 4.4, 1.90, 2.80, 1],
@@ -367,12 +367,12 @@
             ['x', 6.3, 5.55, 6.25, 1], ['x', 6.3, 6.70, 7.60, 0], ['x', 4.5, 8.30, 9.15, 1],
             ['x', 4.5, 10.05, 10.95, 1], ['x', 6.3, 10.05, 10.95, 1], ['x', 7.8, 0.60, 1.55, 1],
             ['x', 7.8, 5.05, 6.00, 1], ['x', 7.8, 8.80, 9.75, 1], ['x', 7.8, 12.20, 13.15, 1],
-            ['z', 13.3, 6.60, 7.50, 1]
+            ['x', 7.8, 13.95, 14.80, 1], ['x', 12, 13.95, 14.80, 1]
           ],
           windows: [
             ['x', 0, 2.55, 3.75], ['x', 0, 5.15, 6.35], ['x', 0, 8.55, 9.75], ['x', 0, 12.55, 13.75],
             ['x', 12, 1.15, 2.35], ['x', 12, 4.85, 6.05], ['x', 12, 8.55, 9.75], ['x', 12, 12.30, 13.70],
-            ['z', 15, 0.85, 2.05], ['z', 15, 3.55, 4.65], ['z', 15, 9.60, 11.00], ['z', 15, 6.65, 7.45],
+            ['z', 15, 0.85, 2.05], ['z', 15, 3.55, 4.65], ['z', 15, 9.30, 10.10],
             ['z', 0, 9.30, 10.50], ['z', 0, 6.75, 7.65]
           ],
           verandaName: 'Veranda'
@@ -696,13 +696,13 @@
               person(g, 13.7, 4.1, 1.68, '#d9a441');
               break;
             case 'laundry':
-              // corridor-east-end laundry (13.3–15 × 6.3–7.8): machine on the north (kitchen) wall, sink in the SE corner
-              B(g, 14.55, 6.62, 0.62, 0.6, 0.85, 0, M('#f2f3f1', 0.4));             // washing machine
-              cyl(g, 14.55, 6.93, 0.19, 0.05, 0.32, M('#3c4a4e', 0.3)).rotation.x = Math.PI / 2;
-              basinUnit(g, 14.6, 7.5, '#2e7f76');                                  // laundry sink
-              cyl(g, 13.62, 6.55, 0.17, 0.3, 0, M('#2e7f76', 0.7));                // bucket
-              B(g, 13.85, 7.7, 0.9, 0.2, 0.04, 1.1, M(OAK, 0.8), false);           // detergent shelf, south wall
-              B(g, 13.85, 7.6, 0.3, 0.2, 0.22, 1.14, M('#d9a441', 0.9), false);
+              // back-row utility strip (13.9–15 × 7.8–12): machine by the entry door at the south end, sink near the back door
+              B(g, 14.27, 8.22, 0.6, 0.64, 0.85, 0, M('#f2f3f1', 0.4));            // washing machine, west wall by the door
+              cyl(g, 14.58, 8.22, 0.19, 0.05, 0.32, M('#3c4a4e', 0.3)).rotation.z = Math.PI / 2; // drum, front faces east
+              basinUnit(g, 14.6, 11.32, '#2e7f76');                                // sink near the north (back-door) end, east wall
+              cyl(g, 14.2, 10.5, 0.17, 0.3, 0, M('#2e7f76', 0.7));                 // bucket
+              B(g, 14.08, 9.6, 0.22, 0.7, 0.04, 1.1, M(OAK, 0.8), false);          // detergent shelf on the west wall
+              B(g, 14.08, 9.45, 0.16, 0.18, 0.22, 1.14, M('#d9a441', 0.9), false);
               break;
             case 'bath':
               wcUnit(g, r.x + 0.42, r.y + r.d - 0.35);
@@ -745,6 +745,40 @@
           person(g, 1.9, 9.3, 1.72, '#c65f3d'); // brother's room figure
         }
         if (floorKey === 'ground') person(g, 2.2, 9.3, 1.65, '#8a97a5'); // grandparents' room figure
+      }
+
+      /* ============ outdoor washing area (behind the laundry back door) ============ */
+      function buildWashingArea(g, colliders, baseY) {
+        var topY = 0.04; // slab top, level with the house floor
+        var stex = texStone.clone(); stex.needsUpdate = true; stex.repeat.set(2.4, 1.8);
+        var slab = B(g, 14.4, 13.1, 3.0, 2.2, topY - baseY, baseY, new THREE.MeshStandardMaterial({ map: stex, roughness: 0.7 }), false);
+        slab.castShadow = false;
+        // bamboo privacy screens on the outer edges (north, east, west)
+        var scr = M('#dcbd8a', 0.85), scrD = M('#c8a468', 0.85);
+        function screen(cx, cz, len, alongX) {
+          var i, n = Math.floor(len / 0.35);
+          if (alongX) {
+            B(g, cx, cz, len, 0.05, 1.45, topY, scr);
+            for (i = 0; i <= n; i++) B(g, cx - len / 2 + 0.15 + i * 0.35, cz, 0.05, 0.08, 1.45, topY, scrD, false);
+            if (colliders) colliders.push({ x0: cx - len / 2, x1: cx + len / 2, z0: cz - 0.05, z1: cz + 0.05 });
+          } else {
+            B(g, cx, cz, 0.05, len, 1.45, topY, scr);
+            for (i = 0; i <= n; i++) B(g, cx, cz - len / 2 + 0.15 + i * 0.35, 0.08, 0.05, 1.45, topY, scrD, false);
+            if (colliders) colliders.push({ x0: cx - 0.05, x1: cx + 0.05, z0: cz - len / 2, z1: cz + len / 2 });
+          }
+        }
+        screen(14.4, 14.17, 3.0, true);
+        screen(15.87, 13.1, 2.2, false);
+        screen(12.93, 13.1, 2.2, false);
+        // water tap: standpipe against the back wall + spout over a wash tub
+        var pipeM = M('#b9c0c4', 0.3, { metalness: 0.7 });
+        cyl(g, 15.5, 12.32, 0.035, 0.8, topY, pipeM);
+        var spout = cyl(g, 15.5, 12.5, 0.028, 0.36, 0.64, pipeM);
+        spout.rotation.x = Math.PI / 2;
+        B(g, 15.5, 12.32, 0.16, 0.04, 0.04, topY + 0.82, M('#c65f3d', 0.6), false); // tap handle
+        cyl(g, 15.5, 12.62, 0.3, 0.28, topY, M('#2e7f76', 0.7));                    // wash tub
+        cyl(g, 13.35, 13.6, 0.17, 0.3, topY, M('#d9a441', 0.8));                    // bucket
+        B(g, 13.55, 12.55, 0.42, 0.3, 0.24, topY, M(OAK, 0.8));                    // low washing stool
       }
 
       /* ============ floor assembly ============ */
@@ -793,6 +827,17 @@
         colliders.push({ x0: -0.1, x1: 15.1, z0: -2.48, z1: -2.26 });
         colliders.push({ x0: -0.08, x1: 0.14, z0: -2.4, z1: 0 });
         colliders.push({ x0: 14.86, x1: 15.08, z0: -2.4, z1: 0 });
+        // outdoor washing area behind the laundry's back door (ground floor only)
+        if (floorKey === 'ground') {
+          buildWashingArea(g, colliders, -0.3);
+          if (labelRenderer) {
+            var wl = makeLabel('Outdoor Washing Area', 'small');
+            wl.position.set(14.4, 1.1, 13.1);
+            g.add(wl);
+            g.userData.labels = g.userData.labels || [];
+            g.userData.labels.push(wl);
+          }
+        }
         // front steps outside main door + stair-lobby door
         B(g, 7.5, -0.55, 1.3, 0.42, 0.05, -0.06, M('#d8d2c2', 0.8), false);
         B(g, 1.7, -0.55, 1.15, 0.42, 0.05, -0.06, M('#d8d2c2', 0.8), false);
@@ -889,6 +934,7 @@
             B(g, x, -2.86, 1.3, 0.5, 0.14, -0.58, M('#cfc8b8', 0.8), false);
           });
         }
+        if (floorKey === 'ground') buildWashingArea(g, null, -0.7); // outdoor washing area behind the back door
         return g;
       }
       function slopeSlab(parent, cx, cz, cy, lenX, slopeLen, ang, mat) {
@@ -1187,7 +1233,7 @@
             var sp = 1.2 * Math.min(mag, 1) * dt;
             moveChar(mx / ml * sp, mz / ml * sp);
             char.x = Math.max(0.24, Math.min(14.76, char.x));
-            char.z = Math.max(-2.14, Math.min(11.76, char.z));
+            char.z = Math.max(-2.14, Math.min(13.9, char.z));
             var targetAngle = Math.atan2(mx, mz);
             var diff = targetAngle - char.angle;
             while (diff > Math.PI) diff -= Math.PI * 2;
