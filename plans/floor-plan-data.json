@@ -11,7 +11,8 @@
   "Dec 3 fix round (Shah approved, dining Option B - dining stays in the hall): privacy screen foyer inside the main door; door on the hall-to-corridor opening both floors; Shah suite gets an east-side LOBBY vestibule (bath narrows to 2.8 m, store 2.8 m, both with own doors, bath vents via the vestibule window wall); Shah bedroom door moved to the far end of the family-room wall with a screen pocket inside; central bath/WC vents are a shaft straight to the roof (exhaust fan) - no vent opens into any bedroom; water tank sits on the flat terrace over a wall line (engineer to verify)",
   "Dec 3 CORRIDOR-SYSTEM REDESIGN (Shah's choice, supersedes the strip-circulation parts of earlier rules): a 1.5 m private bedroom corridor now runs between the wet strip and the back bedrooms on BOTH floors - all back bedrooms, bath and WC open off the corridor, wash basin open to it; GP bath door sits directly opposite the grandparents' door across the corridor. The corridor is reached from the hall through a PASSAGE vestibule (doors both ends) beside a new STORE (bhandar, door from hall); the west ENTRY passage also links stair lobby to corridor. House block grows 15.0 x 10.5 m to 15.0 x 12.0 m so no room shrinks - bedrooms stay equal 3.7 x 4.2 m; kitchen grows to 3.9 x 4.5 m. Corridor gets a window at its west end for light and air.",
   "Furniture movement planned (Shah, Dec 3): main door 1.20 m double; bedroom doors 0.95 m; corridor 1.5 m wide; passage and entry doors aligned straight-through so long items pass without turning; stair flight 1.05 m wide minimum; oversized first-floor items can also come via the balcony doors.",
-  "Dec 3 OPTION 1 (Shah's choice): a 4th ground-floor bedroom added at the back-east corner (3.9 x 4.2 m, door off the corridor, windows on two sides); corridor runs the full 15 m width; laundry moved into the wet strip (2.2 x 1.8 m, door from the hall, ventilator to the corridor); the separate store room is given up - pantry corner in the kitchen + under-stair store instead; back door replaced by a kitchen side door (east wall) to the side passage. Kitchen is 3.9 x 3.3 m in this layout - the full-width corridor band is what sets its depth. Occupant of Bedroom 4 not yet stated by Shah."
+  "Dec 3 OPTION 1 (Shah's choice): a 4th ground-floor bedroom added at the back-east corner (3.9 x 4.2 m, door off the corridor, windows on two sides); corridor runs the full 15 m width; laundry moved into the wet strip (2.2 x 1.8 m, door from the hall, ventilator to the corridor); the separate store room is given up - pantry corner in the kitchen + under-stair store instead; back door replaced by a kitchen side door (east wall) to the side passage. Kitchen is 3.9 x 3.3 m in this layout - the full-width corridor band is what sets its depth. Occupant of Bedroom 4 not yet stated by Shah.",
+  "Dec 3 OPTION A (Shah's choice): laundry moved beside Bedroom 4 - it sits at the corridor's east end (1.7 x 1.5 m, door off the corridor, window on the east wall, shares a wall with the kitchen for plumbing); the corridor shortens to 13.3 m but still serves every back room; the old strip laundry slot (2.2 x 1.8) becomes the STORE (bhandar) again with its door from the living hall."
  ],
  "first_floor": [
   {
@@ -251,13 +252,13 @@
    "sub": "basin open to the corridor"
   },
   {
-   "name": "LAUNDRY",
+   "name": "STORE",
    "x": 7.7,
    "y": 4.5,
    "w": 2.2,
    "d": 1.8,
-   "fill": "wet",
-   "sub": "washing machine + sink - door from living hall - ventilator to corridor"
+   "fill": "store",
+   "sub": "bhandar store - door from living hall (restored Dec 3 when laundry moved beside Bedroom 4)"
   },
   {
    "name": "PASSAGE",
@@ -272,10 +273,10 @@
    "name": "CORRIDOR",
    "x": 0,
    "y": 6.3,
-   "w": 15.0,
+   "w": 13.3,
    "d": 1.5,
    "fill": "hall",
-   "sub": "private bedroom corridor - full width - 1.5 m wide so furniture can move - window at west end"
+   "sub": "private bedroom corridor - 1.5 m wide so furniture can move - window at west end - east end is the laundry"
   },
   {
    "name": "GRANDPARENTS",
@@ -312,6 +313,15 @@
    "d": 4.2,
    "fill": "bed",
    "sub": "4th bedroom - corner room, windows on two sides - door from corridor"
+  },
+  {
+   "name": "LAUNDRY",
+   "x": 13.3,
+   "y": 6.3,
+   "w": 1.7,
+   "d": 1.5,
+   "fill": "wet",
+   "sub": "washing machine + sink - beside Bedroom 4 at corridor east end - door off corridor - window on east wall - shares kitchen wall (plumbing)"
   }
  ],
  "house": {
