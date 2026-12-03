@@ -343,8 +343,8 @@
           rooms: [
             { n: 'Stair + Lobby', x: 0, y: 0, w: 4.4, d: 4.5, k: 'stair', paint: GREIGE, fl: 'marble' },
             { n: 'Living Hall', x: 4.4, y: 0, w: 6.7, d: 4.5, k: 'living', paint: '#b3c6a8', fl: 'marble' },
-            { n: 'Puja Ghar', x: 11.1, y: 0, w: 3.9, d: 3.0, k: 'puja', paint: '#d98e63', fl: 'puja' },
-            { n: 'Kitchen', x: 11.1, y: 3.0, w: 3.9, d: 3.3, k: 'kitchen', paint: '#7ba78f', fl: 'kitchen' },
+            { n: 'Puja Alcove', x: 11.1, y: 0, w: 3.9, d: 1.8, k: 'puja', paint: '#d98e63', fl: 'puja' },
+            { n: 'Kitchen', x: 11.1, y: 1.8, w: 3.9, d: 4.5, k: 'kitchen', paint: '#7ba78f', fl: 'kitchen' },
             { n: 'GP Bath', x: 0, y: 4.5, w: 2.0, d: 1.8, k: 'bath', paint: BATHWALL, fl: 'bath' },
             { n: 'Entry', x: 2.0, y: 4.5, w: 0.9, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
             { n: 'Bath', x: 2.9, y: 4.5, w: 2.4, d: 1.8, k: 'bath', paint: BATHWALL, fl: 'bath' },
@@ -353,15 +353,15 @@
             { n: 'Store', x: 7.7, y: 4.5, w: 2.2, d: 1.8, k: 'store', paint: '#ded7c9', fl: 'stone' },
             { n: 'Passage', x: 9.9, y: 4.5, w: 1.2, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
             { n: 'Corridor', x: 0, y: 6.3, w: 15.0, d: 1.5, k: 'lobby', paint: GREIGE, fl: 'marble' },
-            { n: 'Grandparents', x: 0, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#a9c0d6', fl: 'wood', fab: '#c65f3d' },
-            { n: 'Father + Mother', x: 3.7, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#eccfc6', fl: 'wood', fab: '#2e7f76' },
-            { n: 'Uncle + Aunt', x: 7.4, y: 7.8, w: 3.7, d: 4.2, k: 'bed', paint: '#f0dda6', fl: 'wood', fab: '#d9a441' },
-            { n: 'Bedroom 4', x: 11.1, y: 7.8, w: 2.8, d: 4.2, k: 'bed', paint: '#cfd8c3', fl: 'wood', fab: '#5f7d95' },
+            { n: 'Grandparents', x: 0, y: 7.8, w: 3.55, d: 4.2, k: 'bed', paint: '#a9c0d6', fl: 'wood', fab: '#c65f3d' },
+            { n: 'Father + Mother', x: 3.55, y: 7.8, w: 3.55, d: 4.2, k: 'bed', paint: '#eccfc6', fl: 'wood', fab: '#2e7f76' },
+            { n: 'Uncle + Aunt', x: 7.10, y: 7.8, w: 3.55, d: 4.2, k: 'bed', paint: '#f0dda6', fl: 'wood', fab: '#d9a441' },
+            { n: 'Bedroom 4', x: 10.65, y: 7.8, w: 3.25, d: 4.2, k: 'bed', paint: '#cfd8c3', fl: 'wood', fab: '#5f7d95' },
             { n: 'Laundry', x: 13.9, y: 7.8, w: 1.1, d: 4.2, k: 'laundry', paint: '#e8efec', fl: 'bath' }
           ],
           doors: [
             ['x', 0, 6.90, 8.10, 1], ['x', 0, 1.25, 2.15, 1], ['z', 4.4, 1.90, 2.80, 1],
-            ['z', 11.1, 1.10, 1.95, 1], ['z', 11.1, 3.70, 4.65, 1], ['z', 15, 5.15, 6.05, 1],
+            ['z', 11.1, 0, 1.80, 0], ['z', 11.1, 3.70, 4.65, 1], ['z', 15, 5.15, 6.05, 1],
             ['x', 4.5, 2.02, 2.88, 1],
             ['x', 6.3, 2.02, 2.88, 1], ['x', 6.3, 0.55, 1.40, 1], ['x', 6.3, 4.02, 4.87, 1],
             ['x', 6.3, 5.55, 6.25, 1], ['x', 6.3, 6.70, 7.60, 0], ['x', 4.5, 8.30, 9.15, 1],
@@ -666,31 +666,36 @@
               person(g, 7.3, 3.9, 1.66, '#d9a441');
               break;
             case 'puja':
-              B(g, 14.45, 1.5, 0.95, 1.5, 0.3, 0, M('#b4663f', 0.8));              // altar steps
-              B(g, 14.5, 1.5, 0.85, 1.3, 0.3, 0.3, M('#c97a4e', 0.8));
-              B(g, 14.55, 1.5, 0.75, 1.1, 0.35, 0.6, M('#b4663f', 0.8));
-              B(g, 14.9, 1.5, 0.08, 1.3, 0.85, 0.6, M('#a5573a', 0.8));
-              cyl(g, 14.35, 1.15, 0.07, 0.05, 0.95, M('#8a5a28', 0.4, { metalness: 0.6 })); // diya bowls
-              cyl(g, 14.35, 1.85, 0.07, 0.05, 0.95, M('#8a5a28', 0.4, { metalness: 0.6 }));
+              // wall-mandir alcove, open to the hall: raised platform + shelf with diyas against the east wall
+              var pex = r.x + r.w, pcz = r.y + r.d / 2;
+              B(g, pex - 0.55, pcz, 0.95, 1.5, 0.3, 0, M('#b4663f', 0.8));          // altar steps / platform
+              B(g, pex - 0.5, pcz, 0.85, 1.3, 0.3, 0.3, M('#c97a4e', 0.8));
+              B(g, pex - 0.45, pcz, 0.75, 1.1, 0.35, 0.6, M('#b4663f', 0.8));
+              B(g, pex - 0.1, pcz, 0.08, 1.3, 0.85, 0.6, M('#a5573a', 0.8));
+              B(g, pex - 0.17, pcz, 0.3, 1.2, 0.04, 1.12, M(OAK, 0.8), false);     // shelf on the east wall
+              cyl(g, pex - 0.65, pcz - 0.35, 0.07, 0.05, 0.95, M('#8a5a28', 0.4, { metalness: 0.6 })); // diya bowls
+              cyl(g, pex - 0.65, pcz + 0.35, 0.07, 0.05, 0.95, M('#8a5a28', 0.4, { metalness: 0.6 }));
+              cyl(g, pex - 0.17, pcz - 0.3, 0.05, 0.04, 1.16, M('#8a5a28', 0.4, { metalness: 0.6 }), 12);
+              cyl(g, pex - 0.17, pcz + 0.3, 0.05, 0.04, 1.16, M('#8a5a28', 0.4, { metalness: 0.6 }), 12);
               var flame = new THREE.MeshBasicMaterial({ color: '#ffb347' });
-              [[14.35, 1.15], [14.35, 1.85]].forEach(function (p) {
+              [[pex - 0.65, pcz - 0.35, 1.03], [pex - 0.65, pcz + 0.35, 1.03], [pex - 0.17, pcz - 0.3, 1.24], [pex - 0.17, pcz + 0.3, 1.24]].forEach(function (p) {
                 var f = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), flame);
-                f.position.set(p[0], 1.03, p[1]); g.add(f);
+                f.position.set(p[0], p[2], p[1]); g.add(f);
               });
-              B(g, 13.2, 1.5, 0.8, 0.8, 0.06, 0, M('#c65f3d', 1), false);          // floor cushion
+              B(g, r.x + 2.1, pcz, 0.8, 0.8, 0.06, 0, M('#c65f3d', 1), false);     // floor cushion
               break;
             case 'kitchen':
-              // east counter run, kept north of the side door (east wall, y 5.15–6.05)
-              B(g, 14.62, 4.05, 0.62, 2.0, 0.88, 0, M('#1e4d3a', 0.6));
-              B(g, 14.62, 4.05, 0.66, 2.04, 0.05, 0.88, M('#f7f5ef', 0.35));
-              B(g, 14.62, 3.55, 0.5, 0.55, 0.02, 0.94, M('#2c2f33', 0.4));          // stove top
+              // east counter run, extended south into the freed puja depth, kept north of the side door (east wall, y 5.15–6.05)
+              B(g, 14.62, 3.62, 0.62, 2.86, 0.88, 0, M('#1e4d3a', 0.6));
+              B(g, 14.62, 3.62, 0.66, 2.9, 0.05, 0.88, M('#f7f5ef', 0.35));
+              B(g, 14.62, 2.95, 0.5, 0.55, 0.02, 0.94, M('#2c2f33', 0.4));          // stove top
               [[-0.13, -0.13], [0.13, -0.13], [-0.13, 0.13], [0.13, 0.13]].forEach(function (o) {
-                cyl(g, 14.62 + o[0], 3.55 + o[1], 0.075, 0.015, 0.96, M('#101214', 0.4), 14);
+                cyl(g, 14.62 + o[0], 2.95 + o[1], 0.075, 0.015, 0.96, M('#101214', 0.4), 14);
               });
               B(g, 14.62, 4.72, 0.5, 0.44, 0.1, 0.82, M('#c9ced2', 0.3, { metalness: 0.6 })); // sink on the east counter
               cyl(g, 14.86, 4.72, 0.025, 0.3, 0.93, M('#b9c0c4', 0.3, { metalness: 0.7 }));
-              B(g, 11.55, 3.45, 0.78, 0.72, WALL_H, 0, M('#eef0ee', 0.35));        // fridge
-              B(g, 11.98, 3.45, 0.03, 0.5, 0.06, 0.95, M('#b9c0c4', 0.4), false);
+              B(g, 11.55, 2.25, 0.78, 0.72, WALL_H, 0, M('#eef0ee', 0.35));        // fridge, in the new south-west corner
+              B(g, 11.98, 2.25, 0.03, 0.5, 0.06, 0.95, M('#b9c0c4', 0.4), false);
               shelfUnit(g, 11.45, 5.65, false, 1.2);                               // pantry corner, west wall south of the hall door
               cyl(g, 12.15, 6.0, 0.16, 0.55, 0, M('#c65f3d', 0.6));                // gas cylinder
               person(g, 13.7, 4.1, 1.68, '#d9a441');
