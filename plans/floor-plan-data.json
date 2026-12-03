@@ -14,7 +14,8 @@
   "Dec 3 OPTION 1 (Shah's choice): a 4th ground-floor bedroom added at the back-east corner (3.9 x 4.2 m, door off the corridor, windows on two sides); corridor runs the full 15 m width; laundry moved into the wet strip (2.2 x 1.8 m, door from the hall, ventilator to the corridor); the separate store room is given up - pantry corner in the kitchen + under-stair store instead; back door replaced by a kitchen side door (east wall) to the side passage. Kitchen is 3.9 x 3.3 m in this layout - the full-width corridor band is what sets its depth. Occupant of Bedroom 4 not yet stated by Shah.",
   "Dec 3 OPTION A (Shah's choice): laundry moved beside Bedroom 4 - it sits at the corridor's east end (1.7 x 1.5 m, door off the corridor, window on the east wall, shares a wall with the kitchen for plumbing); the corridor shortens to 13.3 m but still serves every back room; the old strip laundry slot (2.2 x 1.8) becomes the STORE (bhandar) again with its door from the living hall.",
   "Dec 3 OPTION 2 (Shah's choice, supersedes Option A's laundry position): the laundry moves into the BACK ROW as a 1.1 m utility strip along the east wall (x13.9-15, y7.8-12) - door from the corridor at its south end, washing machine by that door, sink near the north end, window on the east wall, and a BACK DOOR on the back wall opening onto an OUTDOOR WASHING AREA at the back-east corner of the aangan: paved slab, tap, drain to the kitchen garden, privacy screen - for washing vegetables/crops, open bathing and washing clothes outside. Bedroom 4 narrows 3.9 -> 2.8 m wide (gross 16.38 -> 11.76 m2, now the smallest bedroom); corridor returns to full 15.0 m; store stays in the strip.",
-  "Dec 3 PUJA NICHE + BEDROOM 4 REBALANCE (Shah's choice): the separate Puja Ghar room is REMOVED - puja becomes a wall-mandir alcove in the living hall (front-east corner, 3.9 x 1.8 m, open to the hall, raised platform + shelf on the east wall, morning windows kept; this replaces the earlier dedicated-puja-ghar rule). The kitchen extends south into the freed depth: back to 3.9 x 4.5 m. Back-row rebalance: Grandparents / Father+Mother / Uncle+Aunt each narrow 3.7 -> 3.55 m (all doors and back windows unmoved) so Bedroom 4 widens 2.8 -> 3.25 m (net ~12.6 m2). Laundry strip and corridor unchanged."
+  "Dec 3 PUJA NICHE + BEDROOM 4 REBALANCE (Shah's choice): the separate Puja Ghar room is REMOVED - puja becomes a wall-mandir alcove in the living hall (front-east corner, 3.9 x 1.8 m, open to the hall, raised platform + shelf on the east wall, morning windows kept; this replaces the earlier dedicated-puja-ghar rule). The kitchen extends south into the freed depth: back to 3.9 x 4.5 m. Back-row rebalance: Grandparents / Father+Mother / Uncle+Aunt each narrow 3.7 -> 3.55 m (all doors and back windows unmoved) so Bedroom 4 widens 2.8 -> 3.25 m (net ~12.6 m2). Laundry strip and corridor unchanged.",
+  "Dec 3 PUJA CLARIFICATION (Shah): \"small puja Ghar\" means a small CLOSED puja room with a door - the hall-niche version chosen minutes earlier is superseded. The Puja Ghar is a 3.9 x 1.8 m room at the front-east corner (door from the hall on the west wall, altar on the east wall, front + east windows for morning light, no shared wall with any toilet/bath). Kitchen stays 3.9 x 4.5 m; back-row rebalance unchanged."
  ],
  "first_floor": [
   {
@@ -317,13 +318,13 @@
    "sub": "utility strip along the east wall - washing machine by the entry door + sink near the back door - door from corridor - BACK DOOR opens to the outdoor washing area behind the house - window on east wall"
   },
   {
-   "name": "PUJA ALCOVE",
+   "name": "PUJA GHAR",
    "x": 11.1,
    "y": 0,
    "w": 3.9,
    "d": 1.8,
-   "fill": "hall",
-   "sub": "wall mandir niche in the hall (Shah choice - no separate puja room) - raised platform + shelf on the east wall - morning light - open to the hall"
+   "fill": "puja",
+   "sub": "small puja room - altar on east wall - morning light - door from the hall (Shah clarified: a small closed room, not a niche)"
   }
  ],
  "house": {

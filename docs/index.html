@@ -343,7 +343,7 @@
           rooms: [
             { n: 'Stair + Lobby', x: 0, y: 0, w: 4.4, d: 4.5, k: 'stair', paint: GREIGE, fl: 'marble' },
             { n: 'Living Hall', x: 4.4, y: 0, w: 6.7, d: 4.5, k: 'living', paint: '#b3c6a8', fl: 'marble' },
-            { n: 'Puja Alcove', x: 11.1, y: 0, w: 3.9, d: 1.8, k: 'puja', paint: '#d98e63', fl: 'puja' },
+            { n: 'Puja Ghar', x: 11.1, y: 0, w: 3.9, d: 1.8, k: 'puja', paint: '#d98e63', fl: 'puja' },
             { n: 'Kitchen', x: 11.1, y: 1.8, w: 3.9, d: 4.5, k: 'kitchen', paint: '#7ba78f', fl: 'kitchen' },
             { n: 'GP Bath', x: 0, y: 4.5, w: 2.0, d: 1.8, k: 'bath', paint: BATHWALL, fl: 'bath' },
             { n: 'Entry', x: 2.0, y: 4.5, w: 0.9, d: 1.8, k: 'lobby', paint: GREIGE, fl: 'marble' },
@@ -361,7 +361,7 @@
           ],
           doors: [
             ['x', 0, 6.90, 8.10, 1], ['x', 0, 1.25, 2.15, 1], ['z', 4.4, 1.90, 2.80, 1],
-            ['z', 11.1, 0, 1.80, 0], ['z', 11.1, 3.70, 4.65, 1], ['z', 15, 5.15, 6.05, 1],
+            ['z', 11.1, 0.50, 1.35, 1], ['z', 11.1, 3.70, 4.65, 1], ['z', 15, 5.15, 6.05, 1],
             ['x', 4.5, 2.02, 2.88, 1],
             ['x', 6.3, 2.02, 2.88, 1], ['x', 6.3, 0.55, 1.40, 1], ['x', 6.3, 4.02, 4.87, 1],
             ['x', 6.3, 5.55, 6.25, 1], ['x', 6.3, 6.70, 7.60, 0], ['x', 4.5, 8.30, 9.15, 1],
@@ -666,7 +666,7 @@
               person(g, 7.3, 3.9, 1.66, '#d9a441');
               break;
             case 'puja':
-              // wall-mandir alcove, open to the hall: raised platform + shelf with diyas against the east wall
+              // small closed puja room, door from the hall: raised platform + shelf with diyas against the east wall
               var pex = r.x + r.w, pcz = r.y + r.d / 2;
               B(g, pex - 0.55, pcz, 0.95, 1.5, 0.3, 0, M('#b4663f', 0.8));          // altar steps / platform
               B(g, pex - 0.5, pcz, 0.85, 1.3, 0.3, 0.3, M('#c97a4e', 0.8));
