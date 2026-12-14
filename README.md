@@ -2,31 +2,53 @@
 
 Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 
-**Live site:** https://arctichunterjp-ui.github.io/Bishrampur-House-Dollhouse/
-**Project brief:** [`docs/PROJECT-BRIEF.md`](docs/PROJECT-BRIEF.md) — land, programme, and decisions (updated Dec 14, 2026)
+**Live site:** https://arctichunterjp-ui.github.io/Bishrampur-House-Dollhouse/  
+**Project brief:** [`docs/PROJECT-BRIEF.md`](docs/PROJECT-BRIEF.md)  
+**Nepali Festival + External Stair revision:** [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md)
 
-## The plan (Dec 14, 2026)
-- **Land:** total **20 dhur** in Bishrampur, Bara. Shah's share **10 dhur** is built; the other **10 dhur is left empty/reserved**.
-- **Twin brother houses** built together covering the 10 dhur, each unit ~**5 dhur**, separation-ready — when the brothers separate, no need to break the house.
-- **Maximum 2 floors.**
-- **Road east of the land**, front east, sunrise over the road. Assumed plot **36 ft frontage × 50 ft depth** per 10 dhur until measured (father to measure; Lalpurja / Mero Kitta pending).
-- Each unit independent: own entrance, stair, kitchen, bath stack, meter and water valve; middle wall structural and sound-separated.
-- Rooms **12×12 / 12×13 ft**; living 12×13; combined kitchen-dining **10×14 ft** (10×10 judged too tight for dining inside); ground-floor bedroom for elders; puja; bath + separate WC on each floor; east balcony.
-- **No kitchen garden** — a separate outdoor toilet block goes in the leftover/back area instead.
-- Each floor 11 ft, flat solar-ready roof.
+## Current status (Dec 14, 2026)
 
-## Cancelled design
-The old **15 × 12 m corridor design** and the **sawa 2 kattha** land plan were **cancelled Dec 14, 2026** when the land size was corrected to 20 dhur total. Archived designs remain in [`archive/`](archive/) (`old-corridor-house/`, `rio-flat-plan-dec14/`, `v1-shah-3d-dec14/`).
+### Live 3D viewer (V2)
+- Exterior, Ground floor and First floor cutaway views
+- Two independent units side-by-side on 10 dhur
+- Road on the EAST (sunrise side)
+- Remaining 10 dhur shown as empty / reserved
+- Room labels, furniture, sun slider, modern facade, roof details, night mode
+- Drag to rotate • scroll / pinch to zoom • two-finger or right-drag to move • tap a room
 
-## Viewer (V2, Dec 14, 2026)
-- **Exterior view** — twin house standing on the land in true 3D, road on the east, empty 10 dhur beside it
-- **First floor / Ground floor** views — tap any room for its name and size
-- **Sun slider** — drag the sun around and watch shadows move across the east front and west wall
-- **Furniture and room-label toggles**, modern facade, roof details, night mode
-- Drag to rotate, scroll/pinch to zoom, two-finger or right-drag to move
-- See [`docs/V2-IMPLEMENTATION-NOTES.md`](docs/V2-IMPLEMENTATION-NOTES.md) for implementation details and the geometry validation note (mesh 39×18 ft + 11 ft service strip vs 18×50 ft intent; reconciliation pending a measured plan).
+### Design intent (updated evening of Dec 14)
+The **preferred direction** is now the **Nepali Festival & External Stair revision**:
+
+- Stairs moved **outside** (covered external stair per unit)
+- Deep east-facing **covered verandah (dalan)**
+- Stronger courtyard use of the reserved 10 dhur for festivals and guests
+- More open ground-floor living that can expand for Dashain / Tihar gatherings
+- Outdoor festival cooking / work zone
+- Flexible first-floor guest room and deeper balcony for Tihar lights
+- Puja kept prominent (prefer northeast)
+
+Full details and room-by-room layout are in [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md).  
+The live 3D mesh still shows the earlier internal-stair V2 layout; geometry update is a future V3 task.
+
+## Land summary
+- Total **20 dhur** in Bishrampur, Bara.
+- **10 dhur built** as twin houses (each unit ~5 dhur).
+- Other **10 dhur left empty / reserved** (courtyard / festival space).
+- Road east of the land. Assumed 36 ft frontage × 50 ft depth per 10 dhur until measured.
 
 ## Principles retained
-Flood plinth ~1 m, arsenic water test before boring, NBC 105 seismic design, separated WC/bath, solar-ready roof, engineer drawings + naksha approval before construction. Architect enquiry (GharNaksa) pending reply; the brief must be updated to this twin-house plan before anyone draws.
+- Fully independent units (own entrance, stair, kitchen, bath stack, meter, water valve)
+- Middle wall structural and sound-separated
+- Flood plinth ~1 m, arsenic water test before boring, NBC 105 seismic design
+- Solar-ready flat roof
+- Engineer drawings + naksha approval required before construction
 
-*Concept design — final drawings and setbacks must come from a licensed engineer.*
+## Cancelled designs
+Earlier corridor and larger-land plans were cancelled Dec 14, 2026 when the land size was corrected to 20 dhur. Archived versions remain in [`archive/`](archive/).
+
+## How to update the live site
+1. Edit files under `docs/` (GitHub Pages source).
+2. Commit and push to the `main` branch.
+3. Test on desktop and mobile.
+
+*Concept design only — final drawings and setbacks must come from a licensed engineer.*
