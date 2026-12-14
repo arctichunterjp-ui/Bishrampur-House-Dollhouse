@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bishrampur Twin House — Dollhouse</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0e1a26;color:#eef4f8;overflow:hidden}
+header{padding:10px 14px 6px}h1{font-size:19px;margin:0}header p{margin:3px 0 0;font-size:13px;color:#b9cbda}
+#bar{display:flex;gap:8px;padding:8px 12px;flex-wrap:wrap}
+button{flex:1;min-width:76px;padding:13px 6px;font-size:15px;font-weight:700;border:2px solid #35536e;border-radius:12px;background:#17324a;color:#dbe9f3;cursor:pointer}
+button.on{background:#f59e0b;color:#1a1200;border-color:#f59e0b}
+#wrap{position:relative;height:calc(100vh - 178px)}canvas{width:100%;height:100%;display:block;touch-action:none}
+#info{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(10,24,38,.92);border:1px solid #35536e;border-radius:12px;padding:10px 12px;font-size:14px;min-height:44px}
+#hint{padding:2px 14px 10px;font-size:12.5px;color:#9fb6c9}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:0 14px;font-size:12.5px;color:#c7d8e6}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<header><h1>🏠 Bishrampur Twin House</h1>
+<p>Two brothers, two independent units (5 dhur each) on 10 dhur • other 10 dhur empty • road on the EAST ☀️ sunrise side</p></header>
+<div id="bar">
+<button data-v="site" class="on">🗺️ Site</button>
+<button data-v="ground">Ground</button>
+<button data-v="first">First</button>
+<button data-v="full">Full House</button>
+</div>
+<div class="legend">
+<span><span class="sw" style="background:#f2c14e"></span>Unit A — Brother 1</span>
+<span><span class="sw" style="background:#5ec8a5"></span>Unit B — Brother 2</span>
+<span><span class="sw" style="background:#8fce62"></span>Empty 10 dhur</span>
+<span><span class="sw" style="background:#5b6b7a"></span>Road (east)</span>
+</div>
+<div id="wrap"><canvas id="c"></canvas><div id="info">Tap any room or plot area to see its name and size. Drag to rotate, pinch/scroll to zoom.</div></div>
+<div id="hint">Assumed plot 36 ft (road frontage) × 50 ft deep per 10 dhur • max 2 floors • separate outdoor toilet block at back (west) • concept design — final naksha by licensed engineer.</div>
+<script>
+// Coordinates in feet. X: west(0) -> east(50 built plot, road beyond). Y: south(0) -> north(72 incl. empty plot).
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),info=document.getElementById('info');
+let view='site',rot=-0.62,zoom=1,panX=0,panY=0,W=0,H=0,hits=[];
+function resize(){const r=cv.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+addEventListener('resize',resize);
+const R=(name,x,y,w,d,z,h,color,note)=>({name,x,y,w,d,z,h,color,note});
+function unitRooms(yB,unit,floor){
+ const cA=unit==='A';
+ if(floor===0)return[
+  R(`Unit ${unit} Living`,37,yB,13,12,0,3.2,cA?'#f2c14e':'#5ec8a5','12 × 13 ft — front, east light'),
+  R(`Unit ${unit} Entrance + Stair`,37,yB+12,13,6,0,3.2,'#d9e2ea','Own front door (east) + own stair'),
+  R(`Unit ${unit} Kitchen-Dining`,23,yB,14,10,0,3.2,'#f08a4b','10 × 14 ft — kitchen one end, dining other'),
+  R(`Unit ${unit} Puja`,29,yB+10,8,8,0,3.2,'#c9a7eb','Small puja room, NE side of unit'),
+  R(`Unit ${unit} Bath + WC`,23,yB+10,6,8,0,3.2,'#7ec3e8','Bath and WC separated'),
+  R(`Unit ${unit} Bedroom (ground)`,11,yB,12,12,0,3.2,cA?'#f7d774':'#8fd8bd','12 × 12 ft — elders, no stairs'),
+  R(`Unit ${unit} Store / Passage`,11,yB+12,12,6,0,3.2,'#cfd8de','Storage + passage'),
+  R(`Unit ${unit} Back Wash`,6,yB,5,18,0,1.2,'#a8c8dc','Back washing strip (west)'),
+ ];
+ return[
+  R(`Unit ${unit} Bedroom 1`,37,yB,13,12,10,3.2,cA?'#f2c14e':'#5ec8a5','12 × 13 ft'),
+  R(`Unit ${unit} Balcony`,47,yB+12,3,6,10,0.5,'#e8dcc3','East balcony — morning sun'),
+  R(`Unit ${unit} Bedroom 2`,25,yB,12,12,10,3.2,cA?'#f7d774':'#8fd8bd','12 × 12 ft'),
+  R(`Unit ${unit} Bedroom 3`,13,yB,12,12,10,3.2,cA?'#f2c14e':'#5ec8a5','12 × 12 ft'),
+  R(`Unit ${unit} Bath + WC`,25,yB+12,12,6,10,3.2,'#7ec3e8','Above ground bath — stacked plumbing'),
+  R(`Unit ${unit} Family / Study`,13,yB+12,12,6,10,3.2,'#f3e2a7','Family sitting / study corner'),
+  R(`Unit ${unit} Stair`,37,yB+12,10,6,10,3.2,'#d9e2ea','Own stair from ground'),
+ ];
+}
+function scene(){
+ let s=[];
+ s.push(R('Built plot — 10 dhur',0,0,50,36,-0.4,0.4,'#d8c9a3','36 ft road frontage × 50 ft deep — twin units here'));
+ s.push(R('EMPTY plot — 10 dhur',0,36,50,36,-0.4,0.4,'#8fce62','Left empty for future — no building now'));
+ s.push(R('ROAD — east side',50,-4,14,80,-0.4,0.4,'#5b6b7a','Main road east of land — sunrise over road ☀️'));
+ s.push(R('Separate toilet block',0.5,13,5,10,0,3,'#b08968','Outdoor toilet block at back (west), away from boring'));
+ if(view==='site'){
+   s.push(R('Unit A — Brother 1 (5 dhur)',6,18,44,18,0,10,'#f2c14e','18 ft wide × 50 ft plot share, 2 floors max'));
+   s.push(R('Unit B — Brother 2 (5 dhur)',6,0,44,18,0,10,'#5ec8a5','18 ft wide × 50 ft plot share, 2 floors max'));
+ }else if(view==='ground'){s.push(...unitRooms(18,'A',0),...unitRooms(0,'B',0));}
+ else if(view==='first'){s.push(...unitRooms(18,'A',1),...unitRooms(0,'B',1));}
+ else{
+   s.push(...unitRooms(18,'A',0),...unitRooms(0,'B',0),...unitRooms(18,'A',1),...unitRooms(0,'B',1));
+   s.push(R('Roof — Unit A',6,18,44,18,20,0.7,'#a34a3a','Flat roof, solar-ready'));
+   s.push(R('Roof — Unit B',6,0,44,18,20,0.7,'#a34a3a','Flat roof, solar-ready'));
+ }
+ return s;
+}
+function proj(x,y,z){
+ const cx=32,cy=36,dx=x-cx,dy=y-cy;
+ const rx=dx*Math.cos(rot)-dy*Math.sin(rot),ry=dx*Math.sin(rot)+dy*Math.cos(rot);
+ const sc=Math.min(W,H)/105*zoom;
+ return[W/2+panX+rx*sc*1.25,H*0.58+panY+(ry*0.52-z)*sc*1.25];
+}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.min(255,r*f);g=Math.min(255,g*f);b=Math.min(255,b*f);return`rgb(${r|0},${g|0},${b|0})`}
+function poly(pts,fill,stroke){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke()}return pts}
+function draw(){
+ ctx.clearRect(0,0,W,H);hits=[];
+ const items=scene().map(o=>({...o,depth:(o.x+o.w/2)*Math.sin(rot)+(o.y+o.d/2)*Math.cos(rot)})).sort((a,b)=>a.depth-b.depth);
+ for(const o of items){
+  const c=[[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w,o.y+o.d],[o.x,o.y+o.d]];
+  const top=c.map(p=>proj(p[0],p[1],o.z+o.h)),bot=c.map(p=>proj(p[0],p[1],o.z));
+  for(let i=0;i<4;i++){const j=(i+1)%4;poly([bot[i],bot[j],top[j],top[i]],shade(o.color,i%2?0.72:0.88),'rgba(20,35,50,.35)')}
+  const tp=poly(top,o.color,'rgba(20,35,50,.55)');
+  hits.push({pts:tp,o});
+  const ctr=proj(o.x+o.w/2,o.y+o.d/2,o.z+o.h);
+  if(o.w>=8&&o.d>=5){ctx.fillStyle='#17242f';ctx.font='700 11px system-ui';ctx.textAlign='center';
+    const label=o.name.replace('Unit A ','A: ').replace('Unit B ','B: ');
+    ctx.fillText(label,ctr[0],ctr[1]-2);
+    if(view!=='site'&&o.note.includes('ft')){ctx.font='10px system-ui';ctx.fillText(o.note.split(' —')[0],ctr[0],ctr[1]+11)}}
+ }
+ if(view!=='site'){const a=proj(6,18,view==='first'?13.2:3.2),b=proj(50,18,view==='first'?13.2:3.2);
+  ctx.strokeStyle='#e11d48';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='700 11px system-ui';ctx.textAlign='center';ctx.fillText('MIDDLE WALL — separation line',(a[0]+b[0])/2,(a[1]+b[1])/2-8);}
+ ctx.fillStyle='#fff';ctx.font='800 15px system-ui';ctx.textAlign='left';
+ ctx.fillText('N ↑',14,26);ctx.font='12px system-ui';ctx.fillStyle='#b9cbda';ctx.fillText('E → road / sunrise',14,44);
+ const rp=proj(57,18,0);ctx.save();ctx.translate(rp[0],rp[1]);ctx.rotate(-0.5);ctx.fillStyle='#fff';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.fillText('R O A D',0,0);ctx.restore();
+ const ep=proj(25,54,0.2);ctx.fillStyle='#1d3a12';ctx.font='800 14px system-ui';ctx.textAlign='center';ctx.fillText('EMPTY 10 DHUR',ep[0],ep[1]);
+}
+document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('#bar button').forEach(x=>x.classList.toggle('on',x===b));
+ info.textContent={site:'Site view: built 10 dhur (twin units) + empty 10 dhur + road on east. Tap anything.',ground:'Ground floor: living, kitchen-dining 10×14, bedroom, puja, bath+WC, own stair per unit. Red line = middle wall.',first:'First floor: 3 bedrooms + bath/WC + balcony per unit.',full:'Full house: 2 floors max, flat solar-ready roof.'}[view];draw()});
+let drag=null,pinch=0;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
+ if(drag.moved){rot+=dx*0.006;panY+=dy*0.4;drag.x=e.clientX;drag.y=e.clientY;draw()}});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  for(let i=hits.length-1;i>=0;i--){const p=hits[i].pts;let inside=false;
+   for(let a=0,b=p.length-1;a<p.length;b=a++){const[xi,yi]=p[a],[xj,yj]=p[b];
+    if(((yi>my)!==(yj>my))&&(mx<(xj-xi)*(my-yi)/(yj-yi)+xi))inside=!inside}
+   if(inside){const o=hits[i].o;info.innerHTML='<b>'+o.name+'</b> — '+o.note;break}}}
+ drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.5,Math.min(3,zoom*(e.deltaY<0?1.1:0.9)));draw()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ if(pinch)zoom=Math.max(0.5,Math.min(3,zoom*d/pinch));pinch=d;draw()}},{passive:true});
+cv.addEventListener('touchend',()=>pinch=0);
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a')rot-=0.08;if(k==='d')rot+=0.08;if(k==='w')zoom=Math.min(3,zoom*1.1);if(k==='s')zoom=Math.max(0.5,zoom*0.9);draw()});
+resize();
+</script></body></html>
