@@ -1,18 +1,21 @@
 # Bishrampur House — Dollhouse
 
-Interactive dollhouse viewer for a separation-ready joint-family house in Bishrampur, Bara, Nepal — designed for 10 people now, 13+ after marriages.
+Interactive dollhouse viewer for the twin brother houses in Bishrampur, Bara, Nepal.
 
 **Live site:** https://arctichunterjp-ui.github.io/Bishrampur-House-Dollhouse/
 
 ## Views
-- **Ground / First Floor (Dollhouse)** — one floor at a time, walls cut low, every room with furniture, colours and labels; tap a room for its size. A small character can be walked with the joystick through the real door openings — up and down the stairs — to test entry, passages and exits.
-- **Full House** — both floors stacked with full walls, veranda + balcony, terrace + sloped roof, stair bulkhead and the 2,000 L water tank on the terrace.
+- **Site** — full 20 dhur land: built 10 dhur, empty 10 dhur beside it, road on the east, compass north.
+- **Ground / First** — one floor at a time; tap any room or plot for its name and size in feet.
+- **Full House** — both floors stacked.
+- Drag to rotate, scroll/pinch to zoom, WASD keys move the view.
 
-## The plan
-- Plot: sawa 2 kattha (45 dhur, ~762 m²); house block 15.0 × 10.5 m + 2.4 m veranda, 11 ft floor-to-floor, plinth ~1 m above road
-- 7 bedrooms, 4 bath sets, dedicated puja ghar (NE, no shared wall with any toilet), separation-ready by floor (independent stair lobby, capped kitchen points upstairs)
-- Wet rooms stacked in one plumbing zone; vent shaft straight to roof; water tank on the flat terrace over a wall line
+## The plan (Dec 14, 2026)
+- Total land 20 dhur; Shah's 10 dhur built (assumed 36 ft east road frontage × 50 ft depth), other 10 dhur left empty
+- Twin units side by side, each 18 × 50 ft (~5 dhur), maximum 2 floors, separation-ready with no breaking later
+- Each unit independent: own front door and stair, living 12×13 ft, kitchen-dining 10×14 ft, ground bedroom 12×12 ft, puja, bath + separate WC; first floor 3 bedrooms, bath + WC, east balcony
+- Separate outdoor toilet block at the back; no kitchen garden
 
-Plan drawings (ground/first floor plans, the detailed sheet with doors/windows/dimensions/elevation, plot layout, and the data file everything is drawn from) are in [`plans/`](plans/).
+The previous corridor-house design is archived in [`archive/old-corridor-house/`](archive/old-corridor-house/).
 
 *Concept design — final naksha-pass drawings by a licensed engineer.*
