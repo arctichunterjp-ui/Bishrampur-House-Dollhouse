@@ -39,7 +39,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 <label><input type="checkbox" id="night"> Night mode</label>
 </div>
 <div id="wrap"><canvas id="c"></canvas><div id="info">Drag to rotate • scroll or pinch to zoom • two-finger drag or right-drag to move • tap a room for its name and size.</div></div>
-<div id="hint">Concept design • 1 dhur ≈ 3.6 × 50 ft assumed (36 ft road frontage per 10 dhur) • each floor 11 ft • flat solar-ready roof • final drawings and setbacks must come from a licensed engineer.</div>
+<div id="hint">Concept design (V2 mesh) • External-stair + festival revision recorded in docs/NEPALI-FESTIVAL-REVISION.md • 1 dhur ≈ 3.6 × 50 ft assumed • each floor 11 ft • flat solar-ready roof • final drawings must come from a licensed engineer.</div>
 <script>
 "use strict";
 /* ===================== WORLD (feet) =====================
@@ -509,7 +509,7 @@ function rebuild(){
 const D={ext:{el:.58,d:185,tz:6,tx:30,ty:36},f1:{el:.95,d:120,tz:Z1,tx:31,ty:18},f0:{el:.95,d:120,tz:Z0,tx:31,ty:18}};
 function fit(){return Wd<700?1+(700-Math.max(Wd,300))/700*.6:1}
 function setMode(m){mode=m;Object.assign(cam,D[m]);cam.d*=fit();document.querySelectorAll('#bar button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
-  info.textContent={ext:'Exterior: two independent units side by side, each with its own east front door and stair. Tap a unit or plot.',f1:'First floor cutaway: 3 bedrooms, bath + WC, family/study and balcony per unit. Tap a room.',f0:'Ground floor cutaway: living, kitchen-dining, elders’ bedroom, puja, bath + WC and store per unit. Tap a room.'}[m];
+  info.textContent={ext:'Exterior: two independent units side by side (V2 mesh still shows internal stairs). Preferred: external stairs + verandah — see docs. Tap a unit or plot.',f1:'First floor cutaway (V2): 3 bedrooms, bath + WC, family/study and balcony. Preferred revision has external stair landing + deeper balcony. Tap a room.',f0:'Ground floor cutaway (V2): living, kitchen-dining, elders’ bedroom, puja, bath + WC and store. Preferred: deeper verandah + outdoor festival zone. Tap a room.'}[m];
   rebuild()}
 document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 ['lab','furn','facade','roofDetail'].forEach(id=>document.getElementById(id).onchange=()=>{rebuild()});
