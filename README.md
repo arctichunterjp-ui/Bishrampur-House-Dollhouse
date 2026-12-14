@@ -8,11 +8,13 @@ Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 
 ## Current status (Dec 14, 2026)
 
-### Live 3D viewer (V2)
+### Live 3D viewer (V3)
 - Exterior, Ground floor and First floor cutaway views
 - Two independent units side-by-side on 10 dhur
 - Road on the EAST (sunrise side)
-- Remaining 10 dhur shown as empty / reserved
+- Remaining 10 dhur shown as festival courtyard / reserved
+- Deep east verandah (dalan) + covered external stair per unit; internal stair removed
+- Deep first-floor balcony over verandah; stair landing terrace
 - Room labels, furniture, sun slider, modern facade, roof details, night mode
 - Drag to rotate • scroll / pinch to zoom • two-finger or right-drag to move • tap a room
 
@@ -28,7 +30,7 @@ The **preferred direction** is now the **Nepali Festival & External Stair revisi
 - Puja kept prominent (prefer northeast)
 
 Full details and room-by-room layout are in [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md).  
-The live 3D mesh still shows the earlier internal-stair V2 layout; geometry update is a future V3 task.
+The live 3D mesh is now V3: external covered stair + deep east verandah built. Tradeoff in mesh: verandah projects east of the house face toward the road, so final setback/plot-depth fit must be confirmed on the measured plot (may require shrinking the west service strip or rooms).
 
 ## Land summary
 - Total **20 dhur** in Bishrampur, Bara.
