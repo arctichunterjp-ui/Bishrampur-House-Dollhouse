@@ -32,3 +32,18 @@ The README and on-screen note continue to identify the project as conceptual. Th
 - **Modern facade** — toggles the new facade-detail geometry in Exterior view.
 - **Roof details** — toggles the rooftop walkway, rails, landing trim and equipment plinth in Exterior view.
 - **Night mode** — switches the environment palette and reduces the directional-light contribution.
+
+---
+
+## Later note — Dec 14 evening (Nepali Festival revision)
+
+A new design direction was recorded the same day:
+
+- External covered stairs preferred over internal stairs
+- Deep east verandah (dalan) + courtyard emphasis on the reserved 10 dhur
+- Stronger festival / guest readiness (Dashain, Tihar, outdoor cooking zone, flexible guest room)
+
+Full room-by-room brief: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md)  
+Updated project brief: [`PROJECT-BRIEF.md`](PROJECT-BRIEF.md)
+
+The live V2 mesh and drawing code in `index.html` have **not** been changed yet. Geometry update for external stairs, verandah and courtyard is deferred to a future V3 pass so the current viewer remains stable.
