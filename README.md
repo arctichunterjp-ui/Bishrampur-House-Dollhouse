@@ -21,3 +21,10 @@ Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 Archived earlier versions: [`archive/old-corridor-house/`](archive/old-corridor-house/) and [`archive/rio-flat-plan-dec14/`](archive/rio-flat-plan-dec14/).
 
 *Concept design — final drawings and setbacks must come from a licensed engineer.*
+
+
+## Version 2.0 exterior upgrade (Dec 14, 2026)
+- Retains the existing Canvas renderer and all original views, labels, furniture, sun, room-selection and camera controls.
+- Adds modern facade details, rooftop service details and a night-mode environment toggle.
+- Keeps the reserved 10-dhur plot undeveloped.
+- See [`docs/V2-IMPLEMENTATION-NOTES.md`](docs/V2-IMPLEMENTATION-NOTES.md) for implementation details and the geometry validation note.
