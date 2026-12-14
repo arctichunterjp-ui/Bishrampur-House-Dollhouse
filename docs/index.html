@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Bishrampur Twin House — 3D Dollhouse</title>
+<title>Bishrampur Twin House — 3D Dollhouse V2</title>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -23,7 +23,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
 @media(max-width:640px){header p{display:none}h1{font-size:16px}button{padding:9px 4px;font-size:13px}}
 </style></head><body>
-<header><h1>🏠 Bishrampur Twin House — 3D Dollhouse</h1>
+<header><h1>🏠 Bishrampur Twin House — 3D Dollhouse V2</h1>
 <p>Two brothers, two independent units on 10 dhur • other 10 dhur empty • road on the EAST (sunrise side)<span class="sw" style="background:#e3a83c"></span>Unit A<span class="sw" style="background:#3daa8e"></span>Unit B</p></header>
 <div id="bar">
 <button data-m="ext" class="on">🏘️ Exterior</button>
@@ -34,6 +34,9 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 <label><input type="checkbox" id="lab" checked> Room labels</label>
 <label>Sun <input type="range" id="sun" min="0" max="360" value="330"></label>
 <label><input type="checkbox" id="furn" checked> Furniture</label>
+<label><input type="checkbox" id="facade" checked> Modern facade</label>
+<label><input type="checkbox" id="roofDetail" checked> Roof details</label>
+<label><input type="checkbox" id="night"> Night mode</label>
 </div>
 <div id="wrap"><canvas id="c"></canvas><div id="info">Drag to rotate • scroll or pinch to zoom • two-finger drag or right-drag to move • tap a room for its name and size.</div></div>
 <div id="hint">Concept design • 1 dhur ≈ 3.6 × 50 ft assumed (36 ft road frontage per 10 dhur) • each floor 11 ft • flat solar-ready roof • final drawings and setbacks must come from a licensed engineer.</div>
@@ -47,7 +50,8 @@ const MID=18, MIRROR=36;
 const Z0=1.5, FH=11, Z1=Z0+FH, Z2=Z1+FH, SLAB=0.7, CUT=4.6;
 const ACC={A:[227,168,60],B:[61,170,142]};
 const C={wall:[240,233,218],plinth:[120,112,104],slab:[200,196,188],roof:[176,172,166],wood:[104,66,40],door:[86,52,32],glass:[140,196,226],frame:[70,70,72],
- brick:[176,98,74],soil:[205,186,150],grass:[128,176,92],grass2:[150,190,106],road:[78,84,92],kerb:[170,168,160],steel:[150,156,162],stone:[170,166,158]};
+ brick:[176,98,74],soil:[205,186,150],grass:[128,176,92],grass2:[150,190,106],road:[78,84,92],kerb:[170,168,160],steel:[150,156,162],stone:[170,166,158],
+ facadeLight:[238,235,226],facadeDark:[105,111,116],timber:[128,83,52],trim:[65,72,78],roofWalk:[190,190,184],solarBlue:[28,53,91]};
 
 let mode='ext',faces=[],rooms=[],tags=[],shadowBoxes=[],trees=[];
 let cur='B';
@@ -229,6 +233,41 @@ function buildUnit(u){
     for(let i=0;i<5;i++){const x=15+i*4.6;solar(x,2.2,4.2,5.2)}
     // outdoor toilet roof tank skipped
   }
+  // ----- Version 2.0 exterior architecture: restrained contemporary facade details
+  if(mode==='ext' && document.getElementById('facade').checked){
+    // East-facing entrance canopy with a slim fascia and two understated supports.
+    bx(49.85,11.55,Z0+7.1,52.25,15.35,Z0+7.55,C.timber,{shadow:true});
+    bx(49.92,11.7,Z0+7.55,52.18,15.2,Z0+7.78,C.facadeDark);
+    bx(50.55,11.72,Z0+1.5,50.78,11.95,Z0+7.1,C.trim);
+    bx(50.55,14.95,Z0+1.5,50.78,15.18,Z0+7.1,C.trim);
+    // Horizontal facade bands at plinth, floor line and parapet line.
+    bx(49.98,.15,.45,50.24,17.85,1.0,C.facadeDark);
+    bx(49.98,.15,Z1-.35,50.22,17.85,Z1-.08,C.facadeLight);
+    // Slim vertical feature piers frame the front elevation without covering openings.
+    bx(50.02,.55,Z0+1.0,50.22,1.05,Z2+2.65,C.facadeDark);
+    bx(50.02,17.0,Z0+1.0,50.22,17.5,Z2+2.65,C.facadeDark);
+    // Warm timber accent beside the independent front entrance.
+    bx(50.03,11.35,Z0+1.0,50.20,11.55,Z1+2.3,C.timber);
+    // Roof-edge coping gives the parapet a finished architectural profile.
+    bx(10.95,.05,Z2+2.85,50.35,.34,Z2+3.12,C.facadeLight);
+    bx(10.95,17.66,Z2+2.85,50.35,17.95,Z2+3.12,C.facadeLight);
+    bx(10.95,.34,Z2+2.85,11.24,17.66,Z2+3.12,C.facadeLight);
+    bx(50.01,.34,Z2+2.85,50.30,17.66,Z2+3.12,C.facadeLight);
+    // Small rainwater downpipe at the outer corner.
+    bx(10.72,.55,.35,10.92,.76,Z2+2.9,C.trim);
+  }
+  if(mode==='ext' && hasRoof && document.getElementById('roofDetail').checked){
+    // Maintenance path and clearly defined solar service zone.
+    bx(16.0,7.8,Z2+.02,44.5,9.0,Z2+.10,C.roofWalk);
+    // Raised solar-array perimeter rails; the existing panels remain in place.
+    bx(14.75,1.95,Z2+.12,38.9,2.12,Z2+.28,C.steel);
+    bx(14.75,7.45,Z2+.12,38.9,7.62,Z2+.28,C.steel);
+    // Roof access landing and safety curb around the stair headroom.
+    bx(37.5,12.45,Z2+.04,48.5,12.65,Z2+.32,C.steel);
+    // Low equipment plinth for future inverter / electrical isolator (visual provision only).
+    bx(40.0,9.5,Z2+.05,43.0,11.0,Z2+1.15,C.facadeDark);
+    bx(40.15,9.65,Z2+1.15,42.85,10.85,Z2+1.28,C.facadeLight);
+  }
   // furniture
   if(showF&&mode!=='ext'){
     const zz=mode==='f0'?Z0:Z1;
@@ -353,12 +392,16 @@ function hull(pts){pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]
 function drawGround(){
   const L=lightVec();
   ctx.clearRect(0,0,Wd,Ht);
-  const sky=ctx.createLinearGradient(0,0,0,Ht);sky.addColorStop(0,'#7fb2de');sky.addColorStop(.55,'#cfe3f2');sky.addColorStop(1,'#e8f0f4');ctx.fillStyle=sky;ctx.fillRect(0,0,Wd,Ht);
+  const night=document.getElementById('night').checked;
+  const sky=ctx.createLinearGradient(0,0,0,Ht);
+  if(night){sky.addColorStop(0,'#101b35');sky.addColorStop(.55,'#26364f');sky.addColorStop(1,'#667487')}
+  else{sky.addColorStop(0,'#7fb2de');sky.addColorStop(.55,'#cfe3f2');sky.addColorStop(1,'#e8f0f4')}
+  ctx.fillStyle=sky;ctx.fillRect(0,0,Wd,Ht);
   const BIG=900;
-  groundQuad(-BIG,-BIG,BIG,BIG,-.02,'#a9c97b');
-  groundQuad(-40,-60,50,130,-.01,'#b4d083');          // surrounding fields
-  groundQuad(0,0,50,36,0,'#d3c19c');                   // built plot soil
-  groundQuad(0,36,50,72,0,'#84b858');                  // empty plot grass
+  groundQuad(-BIG,-BIG,BIG,BIG,-.02,night?'#344638':'#a9c97b');
+  groundQuad(-40,-60,50,130,-.01,night?'#3b4a3b':'#b4d083');          // surrounding fields
+  groundQuad(0,0,50,36,0,night?'#746c5b':'#d3c19c');                   // built plot soil
+  groundQuad(0,36,50,72,0,night?'#405d3b':'#84b858');                  // reserved 10-dhur plot: intentionally undeveloped
   groundQuad(0,36,50,72,.002,'rgba(120,170,80,.0)');
   // road
   groundQuad(50,-BIG,67,BIG,0,'#c8c6bd');groundQuad(52,-BIG,65,BIG,.01,'#4f555d');
@@ -368,7 +411,7 @@ function drawGround(){
   groundQuad(6,0,11,36,.01,'#b9c0c2');
   groundQuad(0,0,6,36,.005,'#c9b48c');
   // shadows
-  ctx.fillStyle='rgba(20,30,20,.30)';ctx.beginPath();
+  ctx.fillStyle=night?'rgba(4,8,18,.42)':'rgba(20,30,20,.30)';ctx.beginPath();
   const k=[L[0]/L[2],L[1]/L[2]];
   for(const b of shadowBoxes){const pts=[];for(const x of[b[0],b[3]])for(const y of[b[1],b[4]])for(const z of[b[2],b[5]])pts.push([x-k[0]*z,y-k[1]*z]);
     const h=hull(pts);const s=clipPoly(h.map(p=>[p[0],p[1],.03]));if(s.length<3)continue;s.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();}
@@ -469,7 +512,8 @@ function setMode(m){mode=m;Object.assign(cam,D[m]);cam.d*=fit();document.querySe
   info.textContent={ext:'Exterior: two independent units side by side, each with its own east front door and stair. Tap a unit or plot.',f1:'First floor cutaway: 3 bedrooms, bath + WC, family/study and balcony per unit. Tap a room.',f0:'Ground floor cutaway: living, kitchen-dining, elders’ bedroom, puja, bath + WC and store per unit. Tap a room.'}[m];
   rebuild()}
 document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-['lab','furn'].forEach(id=>document.getElementById(id).onchange=()=>{rebuild()});
+['lab','furn','facade','roofDetail'].forEach(id=>document.getElementById(id).onchange=()=>{rebuild()});
+document.getElementById('night').onchange=()=>draw();
 document.getElementById('sun').oninput=e=>{sunAz=e.target.value*Math.PI/180;draw()};
 
 /* ---------- input ---------- */
