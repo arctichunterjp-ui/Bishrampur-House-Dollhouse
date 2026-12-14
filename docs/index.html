@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Bishrampur Twin House — 3D Dollhouse V2</title>
+<title>Bishrampur Twin House — 3D Dollhouse V3</title>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -23,7 +23,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
 @media(max-width:640px){header p{display:none}h1{font-size:16px}button{padding:9px 4px;font-size:13px}}
 </style></head><body>
-<header><h1>🏠 Bishrampur Twin House — 3D Dollhouse V2</h1>
+<header><h1>🏠 Bishrampur Twin House — 3D Dollhouse V3</h1>
 <p>Two brothers, two independent units on 10 dhur • other 10 dhur empty • road on the EAST (sunrise side)<span class="sw" style="background:#e3a83c"></span>Unit A<span class="sw" style="background:#3daa8e"></span>Unit B</p></header>
 <div id="bar">
 <button data-m="ext" class="on">🏘️ Exterior</button>
@@ -39,7 +39,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 <label><input type="checkbox" id="night"> Night mode</label>
 </div>
 <div id="wrap"><canvas id="c"></canvas><div id="info">Drag to rotate • scroll or pinch to zoom • two-finger drag or right-drag to move • tap a room for its name and size.</div></div>
-<div id="hint">Concept design (V2 mesh) • External-stair + festival revision recorded in docs/NEPALI-FESTIVAL-REVISION.md • 1 dhur ≈ 3.6 × 50 ft assumed • each floor 11 ft • flat solar-ready roof • final drawings must come from a licensed engineer.</div>
+<div id="hint">Concept design V3 mesh • external covered stair + deep east verandah (dalan) built • verandah projects east of house face — setback/plot depth to confirm when measured • 1 dhur ≈ 3.6 × 50 ft assumed • each floor 11 ft • flat solar-ready roof • final drawings must come from a licensed engineer.</div>
 <script>
 "use strict";
 /* ===================== WORLD (feet) =====================
@@ -137,17 +137,20 @@ const RG=[ // ground
  ['Store',23,10,29,18,'6 × 8 ft — store off kitchen',[205,200,190]],
  ['Pipe shaft',29,10,31,18,'2 × 8 ft — plumbing and vent shaft, keeps puja away from the toilet wall',[190,190,190]],
  ['Puja',31,10,37,18,'6 × 8 ft — puja room, no toilet wall shared',[240,214,168]],
- ['Entrance + Stair',37,12,50,18,'13 × 6 ft — own front door (east) and own stair',[205,210,216]],
- ['Back wash yard',6,0,11,18,'5 × 18 ft — open washing yard (west)',[176,190,196]],
+ ['Entrance lobby',37,12,50,18,'13 × 6 ft — own front door from verandah; stair is now external',[205,210,216]],
+ ['Verandah (dalan)',50,0,54.5,15.5,'4.5 ft sitting strip + stair strip = 8 ft deep east verandah — guest sitting, rangoli/diya zone, expands living at festivals',[232,214,178]],
+ ['External stair',54.5,0,58.2,18,'covered external stair along verandah outer edge, landing to first floor — independent access, interiors stay private',[205,210,216]],
+ ['Back wash yard',6,0,11,18,'5 × 18 ft — back wash yard + outdoor festival cooking zone (west)',[176,190,196]],
 ];
 const RF=[ // first
  ['Bedroom 3',11,0,23,12,'12 × 12 ft',[214,176,130]],
  ['Bedroom 2',23,0,37,12,'12 × 14 ft',[222,184,138]],
  ['Bedroom 1',37,0,47,12,'12 × 10 ft — east balcony door',[214,176,130]],
- ['Balcony',47,0,50,12,'3 × 12 ft — east balcony, morning sun',[226,214,190]],
+ ['Balcony',47,0,54.5,12,'7.5 × 12 ft — deep east balcony over verandah, Tihar lights, morning sun',[226,214,190]],
+ ['Stair landing terrace',50,15.2,58.2,18,'external stair landing — covered, door to family landing',[226,214,190]],
  ['Bath + WC',11,12,17,18,'6 × 6 ft — stacked over ground bath',[160,205,226]],
  ['Family / Study',17,12,37,18,'6 × 20 ft — sitting and study corner, hub for all rooms',[240,226,170]],
- ['Landing + stair',37,12,50,18,'13 × 6 ft — own stair from ground',[205,210,216]],
+ ['Family landing',37,12,50,18,'13 × 6 ft — entered from external stair landing terrace',[205,210,216]],
 ];
 function floorTiles(z,list){list.forEach(r=>{bx(r[1],r[2],z-.06,r[3],r[4],z,r[6],{cell:6})})}
 
@@ -165,7 +168,7 @@ function buildUnit(u){
   const t=.75,ti=.4,ex={cut:zcut0};
   const g0=Z0,g1=Z1-SLAB;
   wall(11,t/2,50,t/2,g0,g1,t,[win(14,18),win(26,29.5),win(31,34.5),win(39,43),win(45,49)],{out:-1,cut:zcut0});
-  wall(50-t/2,0,50-t/2,18,g0,g1,t,[win(2,5.5),win(7,10.5),door(12.1,14.9,{col:acc.map(v=>v*.55)}),win(15.4,17.4,4,7)],{out:1,cut:zcut0});
+  wall(50-t/2,0,50-t/2,18,g0,g1,t,[W(1,6,'d',0,7.5,{dbl:1,glass:1,col:C.wood}),W(6.5,11.5,'d',0,7.5,{dbl:1,glass:1,col:C.wood}),door(12.1,14.9,{col:acc.map(v=>v*.55)}),win(15.4,17.4,4,7)],{out:1,cut:zcut0});
   wall(11+t/2,0,11+t/2,18,g0,g1,t,[win(3,7),door(13,16),win(16.2,17.6,5.5,7)],{out:-1,cut:zcut0});
   wall(11,MID-.4,50,MID-.4,g0,g1,.8,[],{cut:zcut0});
   wall(11.9,12,23,12,g0,g1,ti,[door(18,21)],{cut:zcut0});
@@ -180,13 +183,11 @@ function buildUnit(u){
   // back wash yard walls (low)
   wall(6.25,0,6.25,18,Z0*0,4,.5,[arch(7,11,3.9)],{col:C.brick,cap:C.slab});
   wall(6,.25,11,.25,0,4,.5,[],{col:C.brick,cap:C.slab});wall(6,17.75,11,17.75,0,4,.5,[],{col:C.brick,cap:C.slab});
-  // stair: 17 risers, run west from x=49
-  const rise=(Z1-Z0)/17,tread=12/16;
-  for(let i=0;i<17;i++){const xa=49-i*tread;bx(xa-tread,15,Z0,xa,18-.4,Z0+(i+1)*rise,C.stone,{cell:6})}
-  // stair rail along y=15
-  for(let i=0;i<=16;i+=2){const xa=49-i*tread;bx(xa-.04,14.96,Z0+(i+1)*rise,xa+.04,15.04,Z0+(i+1)*rise+3,C.steel)}
-  bx(37,14.96,Z1+3-.05,49,15.04,Z1+3+.05,C.steel,{notop:0});
-  bx(50,12.1,0,51.7,14.9,.75,C.stone);bx(50,12.1,.75,50.9,14.9,Z0,C.stone);
+  // V3: internal stair removed — external covered stair + deep east verandah (dalan)
+  buildVerandahStair(acc);
+  // outdoor festival cooking counter in back wash yard
+  bx(6.6,13.6,.35,10.6,14.3,3.1,C.stone);bx(6.6,16.2,.35,10.6,16.9,3.1,C.stone);
+  cyl(8.0,my(15.2),3.1,.55,.7,[60,58,56]);cyl(9.4,my(15.2),3.1,.45,.6,[60,58,56]);
   // outdoor toilet block (separate, west)
   bx(.5,5,0,5.5,11,.5,C.plinth);
   wall(.75,5.25,5.25,5.25,.5,8.5,.5,[],{col:C.wall,cap:acc});wall(.75,10.75,5.25,10.75,.5,8.5,.5,[],{col:C.wall});
@@ -196,13 +197,13 @@ function buildUnit(u){
   if(hasFirst){
     // slab with stair void x37..45.5,y15..18
     const slab=(x0,y0,x1,y1)=>bx(x0,y0,Z1-SLAB,x1,y1,Z1,C.slab,{shadow:mode==='ext'&&false,cell:6});
-    slab(11,0,50,15);slab(11,15,37,18);slab(45.5,15,50,18);
+    slab(11,0,50,18);
     floorTiles(Z1,RF);
     const f0=Z1,f1=Z2-SLAB;
     wall(11,t/2,47,t/2,f0,f1,t,[win(14,18),win(27,31),win(39,44)],{out:-1,cut:zcut1,cap:acc});
-    wall(47,t/2,50,t/2,f0,f0+3,.5,[],{col:C.wall,cap:acc});
-    wall(50-.25,0,50-.25,12,f0,f0+3,.5,[],{col:C.wall,cap:acc});
-    wall(50-t/2,12,50-t/2,18,f0,f1,t,[win(12.6,14.6),win(15.4,17.4,4,7)],{out:1,cut:zcut1,cap:acc});
+    wall(47,t/2,54.5,t/2,f0,f0+3,.5,[],{col:C.wall,cap:acc});
+    wall(54.25,0,54.25,12,f0,f0+3,.5,[],{col:C.wall,cap:acc});
+    wall(50-t/2,12,50-t/2,18,f0,f1,t,[win(12.6,14.6),door(15.4,17.6,{col:acc.map(v=>v*.55)})],{out:1,cut:zcut1,cap:acc});
     wall(11+t/2,0,11+t/2,18,f0,f1,t,[win(3,7),win(16.2,17.6,5.5,7)],{out:-1,cut:zcut1,cap:acc});
     wall(11,MID-.4,50,MID-.4,f0,f1,.8,[],{cut:zcut1,cap:acc});
     wall(11.9,12,37,12,f0,f1,ti,[door(18,21),door(29,32)],{cut:zcut1});
@@ -210,11 +211,9 @@ function buildUnit(u){
     wall(23,.4,23,12,f0,f1,ti,[],{cut:zcut1});wall(37,.4,37,12,f0,f1,ti,[],{cut:zcut1});
     wall(47,.4,47,12,f0,f1,ti,[W(3,9,'d',0,7,{dbl:1,glass:1,col:C.wood})],{cut:zcut1});
     wall(17,12.2,17,17.6,f0,f1,ti,[door(13,15.6)],{cut:zcut1});wall(14,12.2,14,16,f0,f1,.3,[],{cut:zcut1});
-    // stair void guard rail
-    bx(37,14.96,Z1,45.5,15.04,Z1+3,C.steel,{alpha:.55});bx(45.46,15,Z1,45.54,18,Z1+3,C.steel,{alpha:.55});
     // balcony rail on top of 3ft parapet (iron grille)
-    for(let y=.6;y<12;y+=1.4)bx(49.95,y,Z1+3,50.05,y+.08,Z1+4.8,C.steel);
-    bx(49.95,0,Z1+4.8,50.05,12,Z1+4.9,C.steel);
+    for(let y=.6;y<12;y+=1.4)bx(54.2,y,Z1+3,54.3,y+.08,Z1+4.8,C.steel);
+    bx(54.2,0,Z1+4.8,54.3,12,Z1+4.9,C.steel);
     if(!hasRoof){/* open top */}
   }
   if(hasRoof){
@@ -223,9 +222,7 @@ function buildUnit(u){
     wall(50-.25,0,50-.25,18,Z2,Z2+3,.5,[],{col:C.wall,cap:acc});
     wall(11.25,0,11.25,18,Z2,Z2+3,.5,[],{col:C.wall,cap:acc});
     wall(11,MID-.3,50,MID-.3,Z2,Z2+3,.6,[],{col:C.wall,cap:acc});
-    // mumty (roof stair head room) over stair
-    bx(38,13,Z2,48,17.6,Z2+7.6,C.wall,{shadow:true});bx(37.7,12.7,Z2+7.6,48.3,17.9,Z2+8.1,acc);
-        decal(40,42.6,Z2,Z2+6.6,13,C.door);decal(44,46.6,Z2+2.8,Z2+5.6,13,[120,170,200]);
+    // no mumty in V3: roof reached by external stair + landing terrace (ladder/hatch to detail)
     // water tank on stand over bath (west)
     bx(12,13,Z2,12.6,13.6,Z2+3,C.steel);bx(15.4,13,Z2,16,13.6,Z2+3,C.steel);bx(12,16.4,Z2,12.6,17,Z2+3,C.steel);bx(15.4,16.4,Z2,16,17,Z2+3,C.steel);
     cyl(14,my(15),Z2+3,2.1,4.2,[28,48,90],{shadow:true});cyl(14,my(15),Z2+7.2,1.7,.5,[28,48,90]);
@@ -235,11 +232,7 @@ function buildUnit(u){
   }
   // ----- Version 2.0 exterior architecture: restrained contemporary facade details
   if(mode==='ext' && document.getElementById('facade').checked){
-    // East-facing entrance canopy with a slim fascia and two understated supports.
-    bx(49.85,11.55,Z0+7.1,52.25,15.35,Z0+7.55,C.timber,{shadow:true});
-    bx(49.92,11.7,Z0+7.55,52.18,15.2,Z0+7.78,C.facadeDark);
-    bx(50.55,11.72,Z0+1.5,50.78,11.95,Z0+7.1,C.trim);
-    bx(50.55,14.95,Z0+1.5,50.78,15.18,Z0+7.1,C.trim);
+    // V3 verandah roof replaces the V2 entrance canopy.
     // Horizontal facade bands at plinth, floor line and parapet line.
     bx(49.98,.15,.45,50.24,17.85,1.0,C.facadeDark);
     bx(49.98,.15,Z1-.35,50.22,17.85,Z1-.08,C.facadeLight);
@@ -263,7 +256,7 @@ function buildUnit(u){
     bx(14.75,1.95,Z2+.12,38.9,2.12,Z2+.28,C.steel);
     bx(14.75,7.45,Z2+.12,38.9,7.62,Z2+.28,C.steel);
     // Roof access landing and safety curb around the stair headroom.
-    bx(37.5,12.45,Z2+.04,48.5,12.65,Z2+.32,C.steel);
+    bx(37.5,12.45,Z2+.04,48.5,12.65,Z2+.32,C.steel); // roof service curb
     // Low equipment plinth for future inverter / electrical isolator (visual provision only).
     bx(40.0,9.5,Z2+.05,43.0,11.0,Z2+1.15,C.facadeDark);
     bx(40.15,9.65,Z2+1.15,42.85,10.85,Z2+1.28,C.facadeLight);
@@ -278,6 +271,41 @@ function buildUnit(u){
   if(mode==='ext')return;
   const z=mode==='f0'?Z0:Z1;
   L.forEach(r=>{const ya=my(r[2]),yb=my(r[4]);rooms.push({u,name:u+': '+r[0],note:r[5],x0:r[1],x1:r[3],y0:Math.min(ya,yb),y1:Math.max(ya,yb),z});});
+}
+
+function buildVerandahStair(acc){
+  // Deep east verandah (dalan): x50..58.2 (8.2 ft), full unit frontage y0..18.
+  // Sitting strip x50..54.5 under balcony slab; covered external stair x54.5..58.2
+  // rising south->north to landing terrace y15.2..18 at first-floor level.
+  bx(50,0,0,58.2,18,Z0,C.plinth);                       // verandah plinth/floor
+  bx(50,0,Z0,54.5,15.5,Z0+.06,[232,214,178],{cell:6}); // dalan floor finish
+  // entry steps at south-east corner from forecourt
+  bx(54.5,-1.8,0,58.2,0,.5,C.stone);bx(54.5,-.9,.5,58.2,0,1.0,C.stone);
+  // verandah roof = deep balcony slab over sitting strip
+  bx(49.8,0,Z1-SLAB,54.7,15.5,Z1,C.slab,{shadow:true,cell:6});
+  // landing terrace slab (full verandah depth at north end)
+  bx(49.8,15.2,Z1-SLAB,58.2,18,Z1,C.slab,{shadow:true,cell:6});
+  // columns on sitting-strip edge + landing corners
+  [0.4,5.5,10.5,15.0].forEach(y=>bx(54.05,y,Z0,54.5,y+.45,Z1-SLAB,C.wall));
+  bx(57.75,17.55,Z0,58.2,18,Z1-SLAB,C.wall);bx(57.75,15.2,Z0,58.2,15.65,Z1-SLAB,C.wall);
+  // low parapet on south edge of dalan (entry kept at stair corner)
+  bx(50,0,Z0,54.5,.35,Z0+2.2,C.wall);bx(50,0,Z0+2.2,54.5,.45,Z0+2.45,acc);
+  // external stair: 17 risers, verandah floor -> first floor
+  const rise=(Z1-Z0)/17,tread=14.4/16,yStart=.8;
+  for(let i=0;i<17;i++){const ya=yStart+i*tread;bx(54.5,ya,Z0,58.2,ya+tread,Z0+(i+1)*rise,C.stone,{cell:6})}
+  // stair railings: posts + stepped handrail both sides
+  for(let i=0;i<=16;i+=2){const ya=yStart+i*tread,zt=Z0+(i+1)*rise;
+    bx(54.55,ya,zt,54.68,ya+.13,zt+3,C.steel);bx(58.0,ya,zt,58.13,ya+.13,zt+3,C.steel);}
+  for(let i=0;i<16;i+=2){const ya=yStart+i*tread,zt=Z0+(i+1)*rise;
+    bx(54.55,ya,zt+2.9,54.68,ya+2*tread,zt+3.05,C.steel);bx(58.0,ya,zt+2.9,58.13,ya+2*tread,zt+3.05,C.steel);}
+  // landing railing (east + north edges)
+  bx(58.0,15.2,Z1,58.15,18,Z1+3,C.steel,{alpha:.6});bx(54.5,17.85,Z1,58.2,18,Z1+3,C.steel,{alpha:.6});
+  // stair cover: stepped roof slabs following flight + support posts
+  for(let i=0;i<16;i+=4){const ya=yStart+i*tread,zt=Z0+(i+4)*rise;
+    bx(54.2,ya,zt+7.2,58.5,ya+4*tread,zt+7.55,C.timber,{shadow:true});}
+  bx(54.2,15.0,Z1+7.2,58.5,18.2,Z1+7.55,C.timber,{shadow:true}); // landing cover
+  [1.0,7.5,14.5].forEach(y=>{const i=Math.max(0,Math.min(16,Math.floor((y-yStart)/tread)));
+    bx(58.0,y,Z0+(i+1)*rise,58.25,y+.25,Z0+(i+4)*rise+7.2,C.trim);});
 }
 function decal(x0,x1,z0,z1,y,col){const yy=my(y)+(cur==='A'?.02:-.02),n=[0,cur==='A'?1:-1,0];
   faces.push({p:[[x0,yy,z0],[x1,yy,z0],[x1,yy,z1],[x0,yy,z1]],n,col,al:1,c:[(x0+x1)/2,yy,(z0+z1)/2],glow:0})}
@@ -314,6 +342,8 @@ function furnG(acc){
   furn(32.5,16.4,36.4,17.7,3.2,wd,z);furn(33.6,16.2,35.3,17.7,3.8,acc2(acc),z);furn(33.3,12.5,36.2,15.5,.05,[200,60,50],z);
   // store shelves
   furn(23.4,12.2,28.7,13,6.5,wd,z);furn(23.4,16.8,28.7,17.4,6.5,wd,z);
+  // verandah sitting: chairs + low table (dalan)
+  furn(51,2,53.8,3.2,1.4,sofa,z);furn(51,8.8,53.8,10,1.4,sofa,z);furn(51.6,5,53.2,7,1.1,wd,z);
   // lobby shoe rack
   furn(38,12.4,40,13.4,2.2,wd,z);
 }
@@ -342,15 +372,19 @@ function buildSite(){
   const bw=(x0,y0,x1,y1,ops)=>wall(x0,y0,x1,y1,0,4,.5,ops||[],{col:C.brick,cap:C.slab});
   addW(0.25,0,0.25,72);addW(0,71.75,50,71.75);addW(0,36.25,6,36.25);addW(0,.25,6,.25);addW(49.75,36,49.75,72,[arch(50,62,4)]);addW(0,35.9,50,35.9);
   function addW(x0,y0,x1,y1,ops){wall(x0,y0,x1,y1,0,4,.5,ops||[],{col:C.brick,cap:C.slab})}
+  // festival courtyard on reserved 10 dhur: tent canopy + seating mats (temporary use)
+  [[20,48],[34,48],[20,60],[34,60]].forEach(p=>addBox(p[0],p[1],0,p[0]+.35,p[1]+.35,9,C.steel));
+  addBox(19,47,9,35.4,61.4,9.4,[214,120,70],{shadow:true});
+  addBox(21,50,.02,33,58,.14,[190,70,60]);addBox(22,51,.14,32,57,.2,[232,200,150]);
   // gate posts on empty plot
   addBox(49.4,49.4,0,50.4,50.6,5.2,C.wall,{shadow:true});addBox(49.4,61.4,0,50.4,62.6,5.2,C.wall,{shadow:true});
   // hand pump (boring) per unit, near toilet block
   cyl(3,13,0,.45,.5,C.stone);cyl(3,13,.5,.12,3.2,C.steel);bx_world(2.6,12.9,3.6,3.4,13.1,3.9,C.steel);
   cyl(3,23,0,.45,.5,C.stone);cyl(3,23,.5,.12,3.2,C.steel);
   // trees
-  [[4,48,9],[10,60,11],[42,66,10],[24,54,8],[6,68,8],[30,40,7],[-6,30,9],[-7,6,10],[-5,56,8],[70,10,8],[72,48,9],[68,66,8]].forEach(t=>trees.push({x:t[0],y:t[1],h:t[2],r:t[2]*.42}));
+  [[4,48,9],[10,60,11],[42,66,10],[24,54,8],[6,68,8],[30,40,7],[-6,30,9],[-7,6,10],[-5,56,8],[79,10,8],[81,48,9],[77,66,8]].forEach(t=>trees.push({x:t[0],y:t[1],h:t[2],r:t[2]*.42}));
   // poles on road
-  [[66,-10],[66,25],[66,60],[66,95]].forEach(p=>{addBox(p[0]-.3,p[1]-.3,0,p[0]+.3,p[1]+.3,26,[110,92,76]);addBox(p[0]-3,p[1]-.15,25,p[0]+3,p[1]+.15,25.5,[110,92,76])});
+  [[75,-10],[75,25],[75,60],[75,95]].forEach(p=>{addBox(p[0]-.3,p[1]-.3,0,p[0]+.3,p[1]+.3,26,[110,92,76]);addBox(p[0]-3,p[1]-.15,25,p[0]+3,p[1]+.15,25.5,[110,92,76])});
 }
 function bx_world(x0,y0,z0,x1,y1,z1,col){addBox(x0,y0,z0,x1,y1,z1,col)}
 
@@ -401,12 +435,13 @@ function drawGround(){
   groundQuad(-BIG,-BIG,BIG,BIG,-.02,night?'#344638':'#a9c97b');
   groundQuad(-40,-60,50,130,-.01,night?'#3b4a3b':'#b4d083');          // surrounding fields
   groundQuad(0,0,50,36,0,night?'#746c5b':'#d3c19c');                   // built plot soil
+  groundQuad(50,0,59,36,.004,night?'#6a6252':'#cbb894'); // verandah forecourt (setback to confirm)
   groundQuad(0,36,50,72,0,night?'#405d3b':'#84b858');                  // reserved 10-dhur plot: intentionally undeveloped
   groundQuad(0,36,50,72,.002,'rgba(120,170,80,.0)');
   // road
-  groundQuad(50,-BIG,67,BIG,0,'#c8c6bd');groundQuad(52,-BIG,65,BIG,.01,'#4f555d');
-  for(let y=-120;y<190;y+=10)groundQuad(58.2,y,58.8,y+5,.02,'#e9e4d2');
-  groundQuad(52,-BIG,52.5,BIG,.02,'#e9e4d2');groundQuad(64.5,-BIG,65,BIG,.02,'#e9e4d2');
+  groundQuad(59,-BIG,76,BIG,0,'#c8c6bd');groundQuad(61,-BIG,74,BIG,.01,'#4f555d');
+  for(let y=-120;y<190;y+=10)groundQuad(67.2,y,67.8,y+5,.02,'#e9e4d2');
+  groundQuad(61,-BIG,61.5,BIG,.02,'#e9e4d2');groundQuad(73.5,-BIG,74,BIG,.02,'#e9e4d2');
   // paved back yards / grass tint
   groundQuad(6,0,11,36,.01,'#b9c0c2');
   groundQuad(0,0,6,36,.005,'#c9b48c');
@@ -459,9 +494,10 @@ function drawLabels(){
   ctx.textAlign='center';
   if(mode==='ext'){
     [['Unit A — Brother 1',24,27,ACC.A],['Unit B — Brother 2',24,9,ACC.B]].forEach(q=>{const p=pr([q[1],q[2],Z2+12]);tag(p,q[0],12,q[3])});
-    tag(pr([58,36,3]),'R O A D  (east)',12,[90,100,112]);
-    tag(pr([25,54,3]),'EMPTY 10 DHUR',12,[88,140,60]);
-    tag(pr([3,18,12]),'Outdoor toilets',10.5,[110,90,70]);
+    tag(pr([67,36,3]),'R O A D  (east)',12,[90,100,112]);
+    tag(pr([27,54,12]),'COURTYARD — reserved 10 dhur (festivals)',11,[88,140,60]);
+    tag(pr([56,9,16]),'External stair + verandah',10.5,[150,100,50]);
+    tag(pr([3,18,12]),'Outdoor toilets + cooking',10.5,[110,90,70]);
     return;
   }
   if(!on)return;
@@ -503,13 +539,14 @@ function rebuild(){
   // party-wall tops, building mass shadow for cut modes
   const topz=mode==='ext'?Z2+3:(mode==='f1'?Z1+CUT:Z0+CUT);
   shadowBoxes.push([11,0,0,50,36,topz]);
-  if(mode==='ext')shadowBoxes.push([38,13,Z2,48,17.6,Z2+8],[38,18.4,Z2,48,23,Z2+8]);
+  if(mode==='ext')shadowBoxes.push([50,0,0,58.2,36,Z1+7.6]);
+  
   draw();
 }
 const D={ext:{el:.58,d:185,tz:6,tx:30,ty:36},f1:{el:.95,d:120,tz:Z1,tx:31,ty:18},f0:{el:.95,d:120,tz:Z0,tx:31,ty:18}};
 function fit(){return Wd<700?1+(700-Math.max(Wd,300))/700*.6:1}
 function setMode(m){mode=m;Object.assign(cam,D[m]);cam.d*=fit();document.querySelectorAll('#bar button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
-  info.textContent={ext:'Exterior: two independent units side by side (V2 mesh still shows internal stairs). Preferred: external stairs + verandah — see docs. Tap a unit or plot.',f1:'First floor cutaway (V2): 3 bedrooms, bath + WC, family/study and balcony. Preferred revision has external stair landing + deeper balcony. Tap a room.',f0:'Ground floor cutaway (V2): living, kitchen-dining, elders’ bedroom, puja, bath + WC and store. Preferred: deeper verandah + outdoor festival zone. Tap a room.'}[m];
+  info.textContent={ext:'Exterior V3: twin units with deep east verandah (dalan) and covered external stair per unit; courtyard on reserved 10 dhur. Tap a unit or plot.',f1:'First floor V3: 3 bedrooms, bath + WC, family hall, deep balcony over verandah, external stair landing terrace. Tap a room.',f0:'Ground floor V3: verandah (dalan) + external stair, living opening wide to verandah, kitchen-dining, elders’ bedroom, puja, bath + WC, bhandar store. Tap a room.'}[m];
   rebuild()}
 document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 ['lab','furn','facade','roofDetail'].forEach(id=>document.getElementById(id).onchange=()=>{rebuild()});
@@ -539,9 +576,10 @@ function tap(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clie
   const at=z=>{const t=(z-R.o[2])/R.d[2];return t>0?[R.o[0]+R.d[0]*t,R.o[1]+R.d[1]*t]:null};
   if(mode==='ext'){const p=at(0);if(!p)return;const[x,y]=p;
     let s='Surroundings';
-    if(x>=50.8&&x<=66)s='<b>Road (east)</b> — main road east of the land. Sun rises over the road.';
-    else if(x>=0&&x<=50&&y>=0&&y<=36)s=(x>=11&&y>=18)?'<b>Unit A — Brother 1</b> — 5 dhur, 2 floors, own door, stair and roof.':(x>=11?'<b>Unit B — Brother 2</b> — 5 dhur, 2 floors, own door, stair and roof.':'<b>Back yard (west)</b> — outdoor toilet blocks, hand pump, wash yard.');
-    else if(x>=0&&x<=50&&y>36&&y<=72)s='<b>Empty plot — 10 dhur</b> — left empty for the future, no building now.';
+    if(x>=59.8&&x<=75)s='<b>Road (east)</b> — main road east of the land. Sun rises over the road.';
+    else if(x>50&&x<=58.2&&y>=0&&y<=36)s='<b>Verandah (dalan) + external stair</b> — deep east verandah per unit, covered stair to first-floor landing. Projects east of house face: setback to confirm on measured plot.';
+    else if(x>=0&&x<=50&&y>=0&&y<=36)s=(x>=11&&y>=18)?'<b>Unit A — Brother 1</b> — 5 dhur, 2 floors, own door, external stair and roof.':(x>=11?'<b>Unit B — Brother 2</b> — 5 dhur, 2 floors, own door, external stair and roof.':'<b>Back yard (west)</b> — outdoor toilet blocks, festival cooking zone, hand pump, wash yard.');
+    else if(x>=0&&x<=50&&y>36&&y<=72)s='<b>Courtyard — reserved 10 dhur</b> — festival gatherings, tika, tents; no permanent building now.';
     info.innerHTML=s;return}
   const z=mode==='f0'?Z0:Z1,p=at(z);if(!p)return;
   const hit=rooms.find(q=>p[0]>=q.x0&&p[0]<=q.x1&&p[1]>=q.y0&&p[1]<=q.y1);
