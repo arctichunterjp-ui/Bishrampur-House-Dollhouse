@@ -5,14 +5,18 @@ Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 **Live site:** https://arctichunterjp-ui.github.io/Bishrampur-House-Dollhouse/  
 **Project brief:** [`docs/PROJECT-BRIEF.md`](docs/PROJECT-BRIEF.md)  
 **Nepali Festival + External Stair revision:** [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md)  
-**V4 Rajasthan-adapted revision (Dec 16):** [`docs/RAJASTHAN-ADAPTED-V4.md`](docs/RAJASTHAN-ADAPTED-V4.md)
+**V4 Rajasthan-adapted revision (Dec 16):** [`docs/RAJASTHAN-ADAPTED-V4.md`](docs/RAJASTHAN-ADAPTED-V4.md)  
+**V5 exterior revision (Dec 16):** [`docs/EXTERIOR-V5.md`](docs/EXTERIOR-V5.md)
 
 ## Current status (Dec 16, 2026)
 
-### Live 3D viewer (V4 — Rajasthan ideas resized)
-- Shah approved Dec 16: Rajasthan-plan ideas resized to twin land (20 dhur, build 10, twin units, max 2 floors, east road)
-- ~1 m plinth + ramp, deep east verandah (dalan), **jali-screen balcony**, pooja niche, elders' ground bedroom with attached bath, roof terrace + solar
-- V3 archived at `archive/v3-festival-dec14/`
+### Live 3D viewer (V5 — white/black modern exterior, Dec 16)
+- Shah approved Dec 16 evening: exterior like his screenshot — two brother houses side by side, white/black modern, plinth steps, jali-railing balcony, roof solar + terrace, wall lights, paved courtyard
+- **Exterior styling only** — twin plan/layout/navigation unchanged (20 dhur, build 10, twin units, max 2 floors, east road); paved courtyard on reserved 10 dhur, use **unconfirmed** with family
+- V4 archived at `archive/v4-rajasthan-dec16/`; V3 at `archive/v3-festival-dec14/`
+
+### Previous V4
+- Rajasthan-plan ideas resized to twin land; ~1 m plinth + ramp, deep east verandah (dalan), jali-screen balcony, pooja niche, elders' ground bedroom with attached bath, roof terrace + solar
 
 ### Previous V3
 - Exterior, Ground floor and First floor cutaway views

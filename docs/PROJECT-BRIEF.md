@@ -1,6 +1,6 @@
 # Bishrampur Twin House — Project Brief
 
-Updated Dec 16, 2026. Twin-house plan of record (Dec 14) plus **V4 Rajasthan-adapted features** approved by Shah Dec 16 — see [`RAJASTHAN-ADAPTED-V4.md`](RAJASTHAN-ADAPTED-V4.md): ~1 m plinth + ramp, jali balcony, pooja niche, elders' attached bath, roof terrace + solar. Land/programme unchanged: 20 dhur, build 10, twin units, max 2 floors, east road, reserved 10 dhur empty (courtyard use unconfirmed).
+Updated Dec 16, 2026. Twin-house plan of record (Dec 14) plus **V4 Rajasthan-adapted features** and **V5 white/black modern exterior** approved by Shah Dec 16 — see [`EXTERIOR-V5.md`](EXTERIOR-V5.md): exterior styling only (plinth steps, jali-railing balcony, wall lights, roof solar + terrace, paved courtyard on reserved land, use unconfirmed); layout unchanged. Land/programme unchanged: 20 dhur, build 10, twin units, max 2 floors, east road, reserved 10 dhur empty (courtyard use unconfirmed).
 
 See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the full room-by-room proposed layout.
 
@@ -48,7 +48,7 @@ See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the f
 - Flexible spaces that can expand for guests without losing daily privacy.
 
 ## Model geometry note
-- Live dollhouse V4 shows external stairs, deep verandah, jali balcony, raised plinth + ramp, roof terrace + solar (V3 archived `archive/v3-festival-dec14/`).
+- Live dollhouse V5 shows white/black modern exterior, plinth steps, jali-railing balcony, wall lights, roof solar + terrace, paved courtyard (reserved 10 dhur, unconfirmed); external stairs/deep verandah retained (V4 archived `archive/v4-rajasthan-dec16/`, V3 `archive/v3-festival-dec14/`).
 - Design intent per unit remains approximately **18 × 50 ft** pending measured site. Do not stretch the existing mesh; room sizes must stay true.
 
 ## Engineering principles retained
