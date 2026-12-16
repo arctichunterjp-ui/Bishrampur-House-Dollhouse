@@ -1,6 +1,6 @@
 # Bishrampur Twin House — Project Brief
 
-Updated Dec 16, 2026. Twin-house plan of record (Dec 14) plus **V4 Rajasthan-adapted features** and **V5 white/black modern exterior** approved by Shah Dec 16 — see [`EXTERIOR-V5.md`](EXTERIOR-V5.md): exterior styling only (plinth steps, jali-railing balcony, wall lights, roof solar + terrace, paved courtyard on reserved land, use unconfirmed); layout unchanged. Land/programme unchanged: 20 dhur, build 10, twin units, max 2 floors, east road, reserved 10 dhur empty (courtyard use unconfirmed).
+Updated Dec 16, 2026. **V6 detached redesign approved by Shah Dec 16** — two separate brother houses with proper gap like screenshot, see [`DETACHED-V6.md`](DETACHED-V6.md). Geometry on assumed 36 ft frontage: 16 ft house + 4 ft gap + 16 ft house; main rooms ~10.7 ft wide. **Proposal only, not final architect plan** pending measurement/setbacks/naksha. Land unchanged: 20 dhur, build 10, max 2 floors, east road, reserved 10 dhur empty (courtyard use unconfirmed).
 
 See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the full room-by-room proposed layout.
 
@@ -11,11 +11,11 @@ See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the f
 - Assumed plot shape until measured: **36 ft road frontage × 50 ft depth** for the built 10 dhur. Father to measure on the ground; Lalpurja and Mero Kitta plot map still pending.
 
 ## Building concept
-- **Twin brother houses built together** covering the 10 dhur, each unit ~**5 dhur**.
+- **Two detached brother houses** on the 10 dhur, each ~16 ft wide with **4 ft gap** between (V6).
 - **Separation-ready:** when the two brothers separate, each already has his complete house — no need to break or split the building later.
 - **Maximum 2 floors.**
 - Each unit fully independent: own entrance (east), **own external covered stair**, own kitchen, own bathroom stack, own electricity meter and water valve.
-- Middle wall between units: structural and sound-separated; no shared plumbing inside it.
+- No shared middle wall in V6: each house own walls, gap = paved path/drainage/light/air.
 
 ## Room programme (per unit) — Revised
 
@@ -48,8 +48,8 @@ See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the f
 - Flexible spaces that can expand for guests without losing daily privacy.
 
 ## Model geometry note
-- Live dollhouse V5 shows white/black modern exterior, plinth steps, jali-railing balcony, wall lights, roof solar + terrace, paved courtyard (reserved 10 dhur, unconfirmed); external stairs/deep verandah retained (V4 archived `archive/v4-rajasthan-dec16/`, V3 `archive/v3-festival-dec14/`).
-- Design intent per unit remains approximately **18 × 50 ft** pending measured site. Do not stretch the existing mesh; room sizes must stay true.
+- Live dollhouse V6: detached 16+4+16 ft, white/black, plinth, jali balcony, solar terrace, paved courtyard unconfirmed (V5 archived `archive/v5-exterior-dec16/`).
+- Per house ~**16 × 50 ft** on assumed frontage pending measurement; room widths reduced as stated in DETACHED-V6.md.
 
 ## Engineering principles retained
 - Arsenic water test (two depths) **before boring** — much of southern Bara groundwater exceeds WHO limits.

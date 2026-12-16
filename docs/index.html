@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Bishrampur Twin House — 3D Dollhouse V5</title>
+<title>Bishrampur Two Separate Houses — 3D Dollhouse V6</title>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -23,8 +23,8 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
 @media(max-width:640px){header p{display:none}h1{font-size:16px}button{padding:9px 4px;font-size:13px}}
 </style></head><body>
-<header><h1>🏠 Bishrampur Twin House — 3D Dollhouse V5</h1>
-<p>Two brothers, two independent units on 10 dhur • other 10 dhur empty/reserved • road on the EAST (sunrise side) • V5 exterior: white/black modern brother houses — plinth steps, jali-railing balcony, wall lights, roof solar + terrace, paved courtyard (reserved land, unconfirmed)<span class="sw" style="background:#23262a"></span>Unit A<span class="sw" style="background:#6b7076"></span>Unit B</p></header>
+<header><h1>🏠 Bishrampur Two Separate Houses — 3D Dollhouse V6</h1>
+<p>Two DETACHED brother houses with a proper 4 ft gap between (16 + 4 + 16 = 36 ft assumed frontage) on 10 dhur • other 10 dhur empty/reserved • road EAST • white/black exterior, plinth, jali balcony, solar terrace, paved courtyard (reserved, unconfirmed)<span class="sw" style="background:#23262a"></span>Unit A<span class="sw" style="background:#6b7076"></span>Unit B</p></header>
 <div id="bar">
 <button data-m="ext" class="on">🏘️ Exterior</button>
 <button data-m="f1">First floor</button>
@@ -39,13 +39,13 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 <label><input type="checkbox" id="night"> Night mode</label>
 </div>
 <div id="wrap"><canvas id="c"></canvas><div id="info">Drag to rotate • scroll or pinch to zoom • two-finger drag or right-drag to move • tap a room for its name and size.</div></div>
-<div id="hint">Concept design V5 (Dec 16): exterior styling only from Shah's screenshot — white/black modern twin houses, plinth steps, jali-railing balcony, wall lights, roof solar + terrace, paved courtyard. Twin layout unchanged from V4. Paved courtyard is on reserved 10 dhur — use unconfirmed with family. Verandah projects east of house face — setback/plot depth to confirm when measured (36 × 50 ft assumed, unmeasured) • each floor 11 ft • max 2 floors • final drawings must come from a licensed engineer.</div>
+<div id="hint">Concept design V6 (Dec 16): Shah approved redesign — two SEPARATE detached houses, 4 ft gap between, like screenshot. Geometry on assumed 36 ft frontage: House B 16 ft + gap 4 ft + House A 16 ft; each house ~16 × 50 ft incl. verandah zone. Tradeoff: main rooms shrink 12 ft → ~10.7 ft wide, side strip 6 → ~5.3 ft; lengths unchanged. Proposal only, NOT final architect plan — measurement/setbacks/naksha pending. Paved courtyard on reserved 10 dhur unconfirmed. Max 2 floors • licensed engineer drawings required.</div>
 <script>
 "use strict";
 /* ===================== WORLD (feet) =====================
    x: west 0 -> east 50 (road beyond), y: south 0 -> north 72, z: up.
-   Unit B = south half (y 0..18 local).  Unit A = mirror of B about y = 18.
-   Local template (B): outer wall at y=0, shared middle wall at y=18. */
+   V6 DETACHED: local template y0..18 scaled to 16 ft house width.
+   House B world y0..16, GAP y16..20 (4 ft), House A world y20..36. */
 const MID=18, MIRROR=36;
 const Z0=3.3, FH=11, Z1=Z0+FH, Z2=Z1+FH, SLAB=0.7, CUT=4.6;
 const ACC={A:[35,38,42],B:[105,110,116]};
@@ -55,7 +55,7 @@ const C={wall:[248,246,240],plinth:[74,76,80],slab:[228,226,220],roof:[196,198,2
 
 let mode='ext',faces=[],rooms=[],tags=[],shadowBoxes=[],trees=[];
 let cur='B';
-function my(y){return cur==='A'?MIRROR-y:y}
+function my(y){return cur==='S'?y:(cur==='A'?MIRROR-y*16/18:y*16/18)}
 /* box in unit-local coords -> world faces */
 function bx(x0,y0,z0,x1,y1,z1,col,o={}){
   let ya=my(y0),yb=my(y1);const ys=Math.min(ya,yb),ye=Math.max(ya,yb);
@@ -129,28 +129,28 @@ const win=(a,b,s=3,h=7)=>W(a,b,'w',s,h), door=(a,b,extra)=>W(a,b,'d',0,6.9,extra
 
 /* ---------- rooms (local B coords) ---------- */
 const RG=[ // ground
- ['Living',37,0,50,12,'12 × 13 ft — east light, front room',[228,196,150]],
- ['Kitchen-Dining',23,0,37,10,'10 × 14 ft — kitchen one end, dining the other',[236,224,196]],
- ['Bedroom (elders)',11,0,23,12,'12 × 12 ft — ground, no stairs',[214,176,130]],
- ['Elders’ attached bath + WC',11,12,17,18,'6 × 6 ft — attached to elders’ bedroom, separate bath and WC, exhaust shaft',[160,205,226]],
- ['Passage',17,12,23,18,'6 × 6 ft — elders’ suite passage, door to back yard',[222,216,204]],
- ['Store',23,10,29,18,'6 × 8 ft — store off kitchen',[205,200,190]],
+ ['Living',37,0,50,12,'~10.7 × 13 ft — east light, front room (was 12 ft wide before gap)',[228,196,150]],
+ ['Kitchen-Dining',23,0,37,10,'~8.9 × 14 ft — kitchen-dining (narrower after gap)',[236,224,196]],
+ ['Bedroom (elders)',11,0,23,12,'~10.7 × 12 ft — elders ground, no stairs',[214,176,130]],
+ ['Elders’ attached bath + WC',11,12,17,18,'~5.3 × 6 ft — attached bath + WC',[160,205,226]],
+ ['Passage',17,12,23,18,'~5.3 × 6 ft — passage',[222,216,204]],
+ ['Store',23,10,29,18,'~7.1 × 6 ft — store',[205,200,190]],
  ['Pipe shaft',29,10,31,18,'2 × 8 ft — plumbing and vent shaft, keeps puja away from the toilet wall',[190,190,190]],
- ['Pooja niche',31,10,37,18,'~4 × 4 ft pooja niche (resized from pooja room) in 6 × 8 ft zone, no toilet wall shared',[240,214,168]],
- ['Entrance lobby',37,12,50,18,'13 × 6 ft — own front door from verandah; stair is now external',[205,210,216]],
+ ['Pooja niche',31,10,37,18,'~4 × 4 ft pooja niche in ~7.1 × 6 ft zone',[240,214,168]],
+ ['Entrance lobby',37,12,50,18,'13 × ~5.3 ft — entrance lobby, external stair',[205,210,216]],
  ['Verandah (dalan)',50,0,54.5,15.5,'deep east verandah on 1 m plinth — sitting strip + external stair strip, guest sitting, rangoli/diya zone, expands living at festivals',[232,214,178]],
  ['External stair',54.5,0,58.2,18,'covered external stair along verandah outer edge, landing to first floor — independent access, interiors stay private',[205,210,216]],
- ['Back wash yard',6,0,11,18,'5 × 18 ft — back wash yard + outdoor festival cooking zone (west)',[176,190,196]],
+ ['Back wash yard',6,0,11,18,'5 × 16 ft — back wash yard + outdoor cooking (west)',[176,190,196]],
 ];
 const RF=[ // first
- ['Bedroom 3',11,0,23,12,'12 × 12 ft',[214,176,130]],
- ['Bedroom 2',23,0,37,12,'12 × 14 ft',[222,184,138]],
- ['Bedroom 1',37,0,47,12,'12 × 10 ft — east balcony door',[214,176,130]],
- ['Jali balcony',47,0,54.5,12,'7.5 × 12 ft — jali-screen balcony over verandah: shade, privacy, festival sitting, Tihar lights',[226,214,190]],
+ ['Bedroom 3',11,0,23,12,'~10.7 × 12 ft',[214,176,130]],
+ ['Bedroom 2',23,0,37,12,'~10.7 × 14 ft',[222,184,138]],
+ ['Bedroom 1',37,0,47,12,'~10.7 × 10 ft — east balcony door',[214,176,130]],
+ ['Jali balcony',47,0,54.5,12,'7.5 × ~10.7 ft — jali balcony over verandah',[226,214,190]],
  ['Stair landing terrace',50,15.2,58.2,18,'external stair landing — covered, door to family landing',[226,214,190]],
- ['Bath + WC',11,12,17,18,'6 × 6 ft — stacked over ground bath',[160,205,226]],
- ['Family / Study',17,12,37,18,'6 × 20 ft — sitting and study corner, hub for all rooms',[240,226,170]],
- ['Family landing',37,12,50,18,'13 × 6 ft — entered from external stair landing terrace',[205,210,216]],
+ ['Bath + WC',11,12,17,18,'~5.3 × 6 ft — bath + WC stacked',[160,205,226]],
+ ['Family / Study',17,12,37,18,'~5.3 × 20 ft — family/study strip',[240,226,170]],
+ ['Family landing',37,12,50,18,'13 × ~5.3 ft — family landing',[205,210,216]],
 ];
 function floorTiles(z,list){list.forEach(r=>{bx(r[1],r[2],z-.06,r[3],r[4],z,r[6],{cell:6})})}
 
@@ -390,7 +390,7 @@ function buildSite(){
   trees=[];
   const hidden=false;
   // low boundary walls (empty plot + west)
-  cur='B';
+  cur='S';
   const bw=(x0,y0,x1,y1,ops)=>wall(x0,y0,x1,y1,0,4,.5,ops||[],{col:C.brick,cap:C.facadeDark});
   addW(0.25,0,0.25,72);addW(0,71.75,50,71.75);addW(0,36.25,6,36.25);addW(0,.25,6,.25);addW(49.75,36,49.75,72,[arch(50,62,4)]);addW(0,35.9,50,35.9);
   function addW(x0,y0,x1,y1,ops){wall(x0,y0,x1,y1,0,4,.5,ops||[],{col:C.brick,cap:C.facadeDark})}
@@ -399,6 +399,9 @@ function buildSite(){
   addBox(49.4,49.4,0,50.4,50.6,5.2,C.wall,{shadow:true});addBox(49.4,61.4,0,50.4,62.6,5.2,C.wall,{shadow:true});
   addBox(49.35,49.35,5.2,50.45,50.65,5.55,C.facadeDark);addBox(49.35,61.35,5.2,50.45,62.65,5.55,C.facadeDark);
   addBox(50.4,49.85,3.6,50.58,50.15,4.05,[255,214,140],{glow:1});addBox(50.4,61.85,3.6,50.58,62.15,4.05,[255,214,140],{glow:1});
+  // V6 gap: paved side path, drain line, wall lights facing gap
+  addBox(6,17.8,0,59,18.2,.12,[120,124,128]);
+  [14,26,38,50].forEach(x=>{addBox(x,15.95,7,x+.4,16.1,7.5,[255,214,140],{glow:1});addBox(x,19.9,7,x+.4,20.05,7.5,[255,214,140],{glow:1})});
   // hand pump (boring) per unit, near toilet block
   cyl(3,13,0,.45,.5,C.stone);cyl(3,13,.5,.12,3.2,C.steel);bx_world(2.6,12.9,3.6,3.4,13.1,3.9,C.steel);
   cyl(3,23,0,.45,.5,C.stone);cyl(3,23,.5,.12,3.2,C.steel);
@@ -456,6 +459,7 @@ function drawGround(){
   groundQuad(-BIG,-BIG,BIG,BIG,-.02,night?'#344638':'#a9c97b');
   groundQuad(-40,-60,50,130,-.01,night?'#3b4a3b':'#b4d083');          // surrounding fields
   groundQuad(0,0,50,36,0,night?'#746c5b':'#d3c19c');                   // built plot soil
+  groundQuad(0,16,59,20,.012,night?'#55585e':'#cfccc2');for(let x=0;x<59;x+=3)if((x/3)%2===0)groundQuad(x,16,x+3,20,.014,night?'#494c52':'#bfbcb2'); // V6 4ft gap path
   groundQuad(50,0,59,36,.004,night?'#5d6066':'#d8d5cc'); // paved verandah forecourt (setback to confirm)
   for(let x=50;x<59;x+=3)for(let y=0;y<36;y+=3)if(((x+y)/3)%2===0)groundQuad(x,y,Math.min(x+3,59),y+3,.006,night?'#4c4f55':'#c9c6bd');
   groundQuad(0,36,50,72,0,night?'#5d6066':'#d8d5cc');                  // V5 paved courtyard — reserved 10 dhur, use unconfirmed
@@ -515,12 +519,13 @@ function drawLabels(){
   const on=document.getElementById('lab').checked;
   ctx.textAlign='center';
   if(mode==='ext'){
-    [['Unit A — Brother 1',24,27,ACC.A],['Unit B — Brother 2',24,9,ACC.B]].forEach(q=>{const p=pr([q[1],q[2],Z2+12]);tag(p,q[0],12,q[3])});
+    [['House A — Brother 1 (16 ft)',24,28,ACC.A],['House B — Brother 2 (16 ft)',24,8,ACC.B]].forEach(q=>{const p=pr([q[1],q[2],Z2+12]);tag(p,q[0],12,q[3])});
     tag(pr([67,36,3]),'R O A D  (east)',12,[90,100,112]);
     tag(pr([27,54,12]),'PAVED COURTYARD — reserved 10 dhur (unconfirmed)',11,[70,74,80]);
-    tag(pr([56,9,16]),'Plinth steps + verandah + external stair',10.5,[35,38,42]);
-    tag(pr([52,27,26]),'Jali-railing balcony',10.5,[35,38,42]);
-    tag(pr([44,9,34]),'Roof solar + terrace',10.5,[35,52,92]);
+    tag(pr([30,18,8]),'4 ft GAP between houses',11,[35,38,42]);
+    tag(pr([56,8,16]),'Plinth steps + verandah + external stair',10.5,[35,38,42]);
+    tag(pr([52,28,26]),'Jali-railing balcony',10.5,[35,38,42]);
+    tag(pr([44,8,34]),'Roof solar + terrace',10.5,[35,52,92]);
     tag(pr([3,18,12]),'Outdoor toilets + cooking',10.5,[110,90,70]);
     return;
   }
@@ -562,15 +567,15 @@ function rebuild(){
   if(mode==='ext'){/* shadows of mass already added */}
   // party-wall tops, building mass shadow for cut modes
   const topz=mode==='ext'?Z2+3:(mode==='f1'?Z1+CUT:Z0+CUT);
-  shadowBoxes.push([11,0,0,50,36,topz]);
-  if(mode==='ext')shadowBoxes.push([50,0,0,58.2,36,Z1+7.6]);
+  shadowBoxes.push([11,0,0,50,16,topz]);shadowBoxes.push([11,20,0,50,36,topz]);
+  if(mode==='ext'){shadowBoxes.push([50,0,0,58.2,16,Z1+7.6]);shadowBoxes.push([50,20,0,58.2,36,Z1+7.6])}
   
   draw();
 }
 const D={ext:{el:.58,d:185,tz:6,tx:30,ty:36},f1:{el:.95,d:120,tz:Z1,tx:31,ty:18},f0:{el:.95,d:120,tz:Z0,tx:31,ty:18}};
 function fit(){return Wd<700?1+(700-Math.max(Wd,300))/700*.6:1}
 function setMode(m){mode=m;Object.assign(cam,D[m]);cam.d*=fit();document.querySelectorAll('#bar button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
-  info.textContent={ext:'Exterior V5: white/black modern twin brother houses, plinth steps + ramp, deep east verandah (dalan), jali-railing balcony, wall lights, covered external stair per unit, roof solar + terrace; paved courtyard on reserved 10 dhur (use unconfirmed). Layout unchanged. Road east. Tap a unit or plot.',f1:'First floor V5 (layout unchanged): 3 bedrooms, bath + WC, family hall, jali-screen balcony over verandah, external stair landing terrace. Tap a room.',f0:'Ground floor V5 (layout unchanged): verandah (dalan) on 1 m plinth + ramp + external stair, living, kitchen-dining, elders’ bedroom with attached bath, pooja niche, bhandar store. Tap a room.'}[m];
+  info.textContent={ext:'Exterior V6: two DETACHED brother houses, 4 ft gap between (16+4+16=36 ft assumed), white/black, plinth+ramp, verandah, jali balcony, wall lights, external stair each, roof solar+terrace; paved courtyard reserved 10 dhur unconfirmed. Road east. Proposal only pending measurement.',f1:'First floor V6: each house 16 ft wide — 3 bedrooms ~10.7 ft wide, bath, family strip, jali balcony, stair landing. Tap a room.',f0:'Ground floor V6: each house 16 ft wide — verandah on 1 m plinth, living ~10.7×13, kitchen-dining ~8.9×14, elders ~10.7×12 + bath, pooja niche, store. 4 ft gap between houses. Tap a room.'}[m];
   rebuild()}
 document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 ['lab','furn','facade','roofDetail'].forEach(id=>document.getElementById(id).onchange=()=>{rebuild()});
@@ -601,8 +606,9 @@ function tap(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clie
   if(mode==='ext'){const p=at(0);if(!p)return;const[x,y]=p;
     let s='Surroundings';
     if(x>=59.8&&x<=75)s='<b>Road (east)</b> — main road east of the land. Sun rises over the road.';
-    else if(x>50&&x<=58.2&&y>=0&&y<=36)s='<b>Verandah (dalan) + external stair</b> — deep east verandah per unit on ~1 m plinth with ramp, jali balcony above, covered stair to first-floor landing. Projects east of house face: setback to confirm on measured plot.';
-    else if(x>=0&&x<=50&&y>=0&&y<=36)s=(x>=11&&y>=18)?'<b>Unit A — Brother 1</b> — 5 dhur, 2 floors, own door, external stair and roof.':(x>=11?'<b>Unit B — Brother 2</b> — 5 dhur, 2 floors, own door, external stair and roof.':'<b>Back yard (west)</b> — outdoor toilet blocks, festival cooking zone, hand pump, wash yard.');
+    else if(y>16&&y<20&&x>=0&&x<=59)s='<b>4 ft gap between houses</b> — paved side path, light/air/drainage, separate walls each house. Widths: 16 + 4 + 16 = 36 ft assumed frontage.';
+    else if(x>50&&x<=58.2&&y>=0&&y<=36)s='<b>Verandah (dalan) + external stair</b> — per house on ~1 m plinth with ramp, jali balcony above, covered stair. Setback to confirm on measured plot.';
+    else if(x>=0&&x<=50&&y>=0&&y<=36)s=(x>=11&&y>=20)?'<b>House A — Brother 1</b> — detached 16 ft wide, 2 floors, own door/stair/roof, 4 ft gap to House B.':(x>=11?'<b>House B — Brother 2</b> — detached 16 ft wide, 2 floors, own door/stair/roof, 4 ft gap to House A.':'<b>Back yard (west)</b> — outdoor toilet blocks, festival cooking zone, hand pump, wash yard.');
     else if(x>=0&&x<=50&&y>36&&y<=72)s='<b>Paved courtyard — reserved 10 dhur (unconfirmed)</b> — paving shown from screenshot idea; courtyard use of reserved land still unconfirmed with family, no permanent building.';
     info.innerHTML=s;return}
   const z=mode==='f0'?Z0:Z1,p=at(z);if(!p)return;

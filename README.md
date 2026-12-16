@@ -6,14 +6,17 @@ Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 **Project brief:** [`docs/PROJECT-BRIEF.md`](docs/PROJECT-BRIEF.md)  
 **Nepali Festival + External Stair revision:** [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md)  
 **V4 Rajasthan-adapted revision (Dec 16):** [`docs/RAJASTHAN-ADAPTED-V4.md`](docs/RAJASTHAN-ADAPTED-V4.md)  
-**V5 exterior revision (Dec 16):** [`docs/EXTERIOR-V5.md`](docs/EXTERIOR-V5.md)
+**V5 exterior revision (Dec 16):** [`docs/EXTERIOR-V5.md`](docs/EXTERIOR-V5.md)  
+**V6 detached houses + gap (Dec 16):** [`docs/DETACHED-V6.md`](docs/DETACHED-V6.md)
 
 ## Current status (Dec 16, 2026)
 
-### Live 3D viewer (V5 — white/black modern exterior, Dec 16)
-- Shah approved Dec 16 evening: exterior like his screenshot — two brother houses side by side, white/black modern, plinth steps, jali-railing balcony, roof solar + terrace, wall lights, paved courtyard
-- **Exterior styling only** — twin plan/layout/navigation unchanged (20 dhur, build 10, twin units, max 2 floors, east road); paved courtyard on reserved 10 dhur, use **unconfirmed** with family
-- V4 archived at `archive/v4-rajasthan-dec16/`; V3 at `archive/v3-festival-dec14/`
+### Live 3D viewer (V6 — two detached houses + 4 ft gap, Dec 16)
+- Shah approved Dec 16: redesign whole house like screenshot — **two separate houses, proper gap between**
+- Geometry assumed 36 ft frontage: **16 + 4 ft gap + 16 ft**; main rooms ~10.7 ft wide (tradeoff stated in viewer + `docs/DETACHED-V6.md`)
+- White/black exterior, plinth, jali balcony, solar terrace retained; paved courtyard reserved 10 dhur **unconfirmed**
+- **Proposal only, not final architect plan** — measurement/setbacks/naksha pending
+- V5 archived at `archive/v5-exterior-dec16/`; V4/V3 archives retained
 
 ### Previous V4
 - Rajasthan-plan ideas resized to twin land; ~1 m plinth + ramp, deep east verandah (dalan), jali-screen balcony, pooja niche, elders' ground bedroom with attached bath, roof terrace + solar
@@ -50,7 +53,7 @@ The live 3D mesh is now V3: external covered stair + deep east verandah built. T
 
 ## Principles retained
 - Fully independent units (own entrance, stair, kitchen, bath stack, meter, water valve)
-- Middle wall structural and sound-separated
+- V6: separate walls + 4 ft gap (no shared middle wall)
 - Flood plinth ~1 m, arsenic water test before boring, NBC 105 seismic design
 - Solar-ready flat roof
 - Engineer drawings + naksha approval required before construction
