@@ -1,6 +1,6 @@
 # Bishrampur Twin House — Project Brief
 
-Updated Dec 14, 2026 (evening). This brief incorporates the original V2 twin-house decisions plus the **Nepali Festival & External Stair revision**.
+Updated Dec 16, 2026. Twin-house plan of record (Dec 14) plus **V4 Rajasthan-adapted features** approved by Shah Dec 16 — see [`RAJASTHAN-ADAPTED-V4.md`](RAJASTHAN-ADAPTED-V4.md): ~1 m plinth + ramp, jali balcony, pooja niche, elders' attached bath, roof terrace + solar. Land/programme unchanged: 20 dhur, build 10, twin units, max 2 floors, east road, reserved 10 dhur empty (courtyard use unconfirmed).
 
 See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the full room-by-room proposed layout.
 
@@ -48,8 +48,7 @@ See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the f
 - Flexible spaces that can expand for guests without losing daily privacy.
 
 ## Model geometry note
-- Current live dollhouse (V2) still shows internal stairs and original room layout.
-- The revised layout above is the new design intent. Full 3D mesh update is planned as a future V3 task.
+- Live dollhouse V4 shows external stairs, deep verandah, jali balcony, raised plinth + ramp, roof terrace + solar (V3 archived `archive/v3-festival-dec14/`).
 - Design intent per unit remains approximately **18 × 50 ft** pending measured site. Do not stretch the existing mesh; room sizes must stay true.
 
 ## Engineering principles retained

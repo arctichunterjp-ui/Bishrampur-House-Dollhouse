@@ -4,11 +4,17 @@ Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 
 **Live site:** https://arctichunterjp-ui.github.io/Bishrampur-House-Dollhouse/  
 **Project brief:** [`docs/PROJECT-BRIEF.md`](docs/PROJECT-BRIEF.md)  
-**Nepali Festival + External Stair revision:** [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md)
+**Nepali Festival + External Stair revision:** [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md)  
+**V4 Rajasthan-adapted revision (Dec 16):** [`docs/RAJASTHAN-ADAPTED-V4.md`](docs/RAJASTHAN-ADAPTED-V4.md)
 
-## Current status (Dec 14, 2026)
+## Current status (Dec 16, 2026)
 
-### Live 3D viewer (V3)
+### Live 3D viewer (V4 — Rajasthan ideas resized)
+- Shah approved Dec 16: Rajasthan-plan ideas resized to twin land (20 dhur, build 10, twin units, max 2 floors, east road)
+- ~1 m plinth + ramp, deep east verandah (dalan), **jali-screen balcony**, pooja niche, elders' ground bedroom with attached bath, roof terrace + solar
+- V3 archived at `archive/v3-festival-dec14/`
+
+### Previous V3
 - Exterior, Ground floor and First floor cutaway views
 - Two independent units side-by-side on 10 dhur
 - Road on the EAST (sunrise side)
