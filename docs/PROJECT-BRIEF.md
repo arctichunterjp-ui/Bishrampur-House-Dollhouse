@@ -1,6 +1,6 @@
 # Bishrampur Twin House — Project Brief
 
-Updated Dec 16, 2026. **V7 ONE FLOOR, NO STAIRS — Shah final direction Dec 16** ("only one floor as final plan"), see [`ONE-FLOOR-V7.md`](ONE-FLOOR-V7.md). Two detached brother houses, 4 ft gap, each ~16×50 ft on assumed 36 ft frontage; 2 bedrooms/house; roof terrace+solar via ladder hatch only. **Final direction, proposal geometry** pending measurement/setbacks/architect/naksha. Land unchanged: 20 dhur, build 10, east road, reserved 10 dhur empty (courtyard use unconfirmed). V6 two-floor version archived.
+Updated Dec 16, 2026 evening. **V8 ONE GRAND HOUSE LOOK, TWO BROTHER HOUSES — Shah approved Dec 16** (supersedes V7 one-floor), see [`ONE-GRAND-HOUSE-V8.md`](ONE-GRAND-HOUSE-V8.md): continuous white facade, central portico/columns/arches/balcony/parapet/shared gate, inside two 18 ft brother houses, stairs just inside gate splitting, two floors, 36×50 ft assumed. V7 was: **ONE FLOOR, NO STAIRS — Shah final direction Dec 16** ("only one floor as final plan"), see [`ONE-FLOOR-V7.md`](ONE-FLOOR-V7.md). Two detached brother houses, 4 ft gap, each ~16×50 ft on assumed 36 ft frontage; 2 bedrooms/house; roof terrace+solar via ladder hatch only. **Final direction, proposal geometry** pending measurement/setbacks/architect/naksha. Land unchanged: 20 dhur, build 10, east road, reserved 10 dhur empty (courtyard use unconfirmed). V6 two-floor version archived.
 
 See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the full room-by-room proposed layout.
 

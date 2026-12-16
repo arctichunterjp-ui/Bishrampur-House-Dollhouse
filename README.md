@@ -8,11 +8,17 @@ Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 **V4 Rajasthan-adapted revision (Dec 16):** [`docs/RAJASTHAN-ADAPTED-V4.md`](docs/RAJASTHAN-ADAPTED-V4.md)  
 **V5 exterior revision (Dec 16):** [`docs/EXTERIOR-V5.md`](docs/EXTERIOR-V5.md)  
 **V6 detached houses + gap (Dec 16):** [`docs/DETACHED-V6.md`](docs/DETACHED-V6.md)  
-**V7 one floor, no stairs — Shah final (Dec 16):** [`docs/ONE-FLOOR-V7.md`](docs/ONE-FLOOR-V7.md)
+**V7 one floor, no stairs (Dec 16, superseded by V8):** [`docs/ONE-FLOOR-V7.md`](docs/ONE-FLOOR-V7.md)  
+**V8 one grand house look, two brother houses (Dec 16):** [`docs/ONE-GRAND-HOUSE-V8.md`](docs/ONE-GRAND-HOUSE-V8.md)
 
 ## Current status (Dec 16, 2026)
 
-### Live 3D viewer (V7 — ONE FLOOR, NO STAIRS, Dec 16)
+### Live 3D viewer (V8 — ONE GRAND HOUSE LOOK, TWO BROTHER HOUSES, Dec 16)
+- Shah approved Dec 16 evening: looks ONE grand house (white facade, central portico/columns, arches, balcony, parapet, shared gate), inside two separate brother houses 18 ft each, stairs just inside gate splitting left/right, own lockable doors/kitchen/baths, TWO floors
+- 36×50 ft assumed unmeasured; road east; reserved courtyard unconfirmed; shared gate/stair privacy tradeoff; V7 budget superseded, re-estimate needed
+- V7 archived at `archive/v7-one-floor-dec16/`
+
+### Previous V7 (superseded)
 - Shah FINAL Dec 16: **only one floor, no stairs** (chose final over roof-ready-later)
 - Two detached houses, geometry assumed 36 ft frontage: **16 + 4 ft gap + 16 ft**, each ~16×50 ft
 - Per house: verandah (jali screen), living ~10.7×13, kitchen-dining ~8.9×14, elders bed ~10.7×12 + attached bath, bedroom 2 ~7.1×14, common WC, pooja niche, rear outdoor toilet/cooking
