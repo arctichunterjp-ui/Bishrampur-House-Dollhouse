@@ -7,16 +7,18 @@ Interactive 3D dollhouse for the twin brother houses in Bishrampur, Bara, Nepal.
 **Nepali Festival + External Stair revision:** [`docs/NEPALI-FESTIVAL-REVISION.md`](docs/NEPALI-FESTIVAL-REVISION.md)  
 **V4 Rajasthan-adapted revision (Dec 16):** [`docs/RAJASTHAN-ADAPTED-V4.md`](docs/RAJASTHAN-ADAPTED-V4.md)  
 **V5 exterior revision (Dec 16):** [`docs/EXTERIOR-V5.md`](docs/EXTERIOR-V5.md)  
-**V6 detached houses + gap (Dec 16):** [`docs/DETACHED-V6.md`](docs/DETACHED-V6.md)
+**V6 detached houses + gap (Dec 16):** [`docs/DETACHED-V6.md`](docs/DETACHED-V6.md)  
+**V7 one floor, no stairs — Shah final (Dec 16):** [`docs/ONE-FLOOR-V7.md`](docs/ONE-FLOOR-V7.md)
 
 ## Current status (Dec 16, 2026)
 
-### Live 3D viewer (V6 — two detached houses + 4 ft gap, Dec 16)
-- Shah approved Dec 16: redesign whole house like screenshot — **two separate houses, proper gap between**
-- Geometry assumed 36 ft frontage: **16 + 4 ft gap + 16 ft**; main rooms ~10.7 ft wide (tradeoff stated in viewer + `docs/DETACHED-V6.md`)
-- White/black exterior, plinth, jali balcony, solar terrace retained; paved courtyard reserved 10 dhur **unconfirmed**
-- **Proposal only, not final architect plan** — measurement/setbacks/naksha pending
-- V5 archived at `archive/v5-exterior-dec16/`; V4/V3 archives retained
+### Live 3D viewer (V7 — ONE FLOOR, NO STAIRS, Dec 16)
+- Shah FINAL Dec 16: **only one floor, no stairs** (chose final over roof-ready-later)
+- Two detached houses, geometry assumed 36 ft frontage: **16 + 4 ft gap + 16 ft**, each ~16×50 ft
+- Per house: verandah (jali screen), living ~10.7×13, kitchen-dining ~8.9×14, elders bed ~10.7×12 + attached bath, bedroom 2 ~7.1×14, common WC, pooja niche, rear outdoor toilet/cooking
+- Roof terrace + solar via **ladder hatch only**; white/black exterior, plinth+ramp, wall lights; paved courtyard reserved 10 dhur **unconfirmed**
+- **Final direction, proposal geometry** — measurement/setbacks/architect/naksha pending
+- V6 archived at `archive/v6-detached-dec16/`; earlier archives retained
 
 ### Previous V4
 - Rajasthan-plan ideas resized to twin land; ~1 m plinth + ramp, deep east verandah (dalan), jali-screen balcony, pooja niche, elders' ground bedroom with attached bath, roof terrace + solar
@@ -52,7 +54,7 @@ The live 3D mesh is now V3: external covered stair + deep east verandah built. T
 - Road east of the land. Assumed 36 ft frontage × 50 ft depth per 10 dhur until measured.
 
 ## Principles retained
-- Fully independent units (own entrance, stair, kitchen, bath stack, meter, water valve)
+- Fully independent units (own entrance, kitchen, bath, meter, water valve); V7: one floor, no stairs
 - V6: separate walls + 4 ft gap (no shared middle wall)
 - Flood plinth ~1 m, arsenic water test before boring, NBC 105 seismic design
 - Solar-ready flat roof
