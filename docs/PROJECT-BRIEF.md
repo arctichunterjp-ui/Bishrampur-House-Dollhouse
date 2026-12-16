@@ -71,3 +71,5 @@ See also: [`NEPALI-FESTIVAL-REVISION.md`](NEPALI-FESTIVAL-REVISION.md) for the f
 6. Partition paperwork so paper separation matches physical separation.
 
 *Concept design — final drawings and setbacks must come from a licensed engineer.*
+
+- Dec 16 V7 label controls: All labels / Room labels / Exterior tags / Land-road (incl. compass) / Dimensions toggles, persisted in browser localStorage.

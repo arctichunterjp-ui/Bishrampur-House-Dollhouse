@@ -69,3 +69,5 @@ Earlier corridor and larger-land plans were cancelled Dec 14, 2026 when the land
 3. Test on desktop and mobile.
 
 *Concept design only — final drawings and setbacks must come from a licensed engineer.*
+
+- Dec 16 V7 label controls: All labels / Room labels / Exterior tags / Land-road (incl. compass) / Dimensions toggles, persisted in browser localStorage.

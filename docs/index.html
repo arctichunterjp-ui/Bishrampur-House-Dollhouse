@@ -30,7 +30,12 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 <button data-m="f0">Ground floor</button>
 </div>
 <div id="tools">
+<span style="font-weight:700">Labels:</span>
+<label><input type="checkbox" id="labAll" checked> All labels</label>
 <label><input type="checkbox" id="lab" checked> Room labels</label>
+<label><input type="checkbox" id="labExt" checked> Exterior tags</label>
+<label><input type="checkbox" id="labLand" checked> Land / road</label>
+<label><input type="checkbox" id="labDim" checked> Dimensions</label>
 <label>Sun <input type="range" id="sun" min="0" max="360" value="330"></label>
 <label><input type="checkbox" id="furn" checked> Furniture</label>
 <label><input type="checkbox" id="facade" checked> Modern facade</label>
@@ -448,27 +453,38 @@ function drawTree(t){
     const g=ctx.createRadialGradient(cx-rr*.3,cy-rr*.35,rr*.1,cx,cy,rr);g.addColorStop(0,i%2?'#6fae4a':'#7cba52');g.addColorStop(1,'#3f7a33');
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rr,0,6.3);ctx.fill()});
 }
+function labelOn(id){return document.getElementById('labAll').checked&&document.getElementById(id).checked}
 function drawLabels(){
-  const on=document.getElementById('lab').checked;
   ctx.textAlign='center';
   if(mode==='ext'){
-    [['House A — Brother 1 (16 ft)',24,28,ACC.A],['House B — Brother 2 (16 ft)',24,8,ACC.B]].forEach(q=>{const p=pr([q[1],q[2],Z2+9]);tag(p,q[0],12,q[3])});
-    tag(pr([67,36,3]),'R O A D  (east)',12,[90,100,112]);
-    tag(pr([27,54,12]),'PAVED COURTYARD — reserved 10 dhur (unconfirmed)',11,[70,74,80]);
-    tag(pr([30,18,8]),'4 ft GAP between houses',11,[35,38,42]);
-    tag(pr([56,8,16]),'Verandah — NO STAIRS',10.5,[35,38,42]);
-    tag(pr([56,28,19]),'Jali screen + one floor',10.5,[35,38,42]);
-    tag(pr([44,8,23]),'Roof solar + terrace (ladder hatch)',10.5,[35,52,92]);
-    tag(pr([3,18,12]),'Outdoor toilets + cooking',10.5,[110,90,70]);
+    if(labelOn('labExt')){
+      [['House A — Brother 1',24,28,ACC.A],['House B — Brother 2',24,8,ACC.B]].forEach(q=>{const p=pr([q[1],q[2],Z2+9]);tag(p,q[0],12,q[3])});
+      tag(pr([56,8,16]),'Verandah — NO STAIRS',10.5,[35,38,42]);
+      tag(pr([56,28,19]),'Jali screen + one floor',10.5,[35,38,42]);
+      tag(pr([44,8,23]),'Roof solar + terrace (ladder hatch)',10.5,[35,52,92]);
+      tag(pr([3,18,12]),'Outdoor toilets + cooking',10.5,[110,90,70]);
+    }
+    if(labelOn('labLand')){
+      tag(pr([67,36,3]),'R O A D  (east)',12,[90,100,112]);
+      tag(pr([27,54,12]),'PAVED COURTYARD — reserved 10 dhur (unconfirmed)',11,[70,74,80]);
+    }
+    if(labelOn('labDim')){
+      tag(pr([30,18,8]),'4 ft GAP between houses',11,[35,38,42]);
+      tag(pr([24,36,20]),'16 ft + 4 ft gap + 16 ft = 36 ft frontage (assumed)',11,[35,38,42]);
+      tag(pr([30,8,26]),'Each house ~16 × 50 ft',11,[35,38,42]);
+    }
     return;
   }
-  if(!on)return;
+  if(!labelOn('lab')&&!labelOn('labDim'))return;
   placed=[];
   const order=rooms.slice().sort((a,b)=>(b.x1-b.x0)*(b.y1-b.y0)-(a.x1-a.x0)*(a.y1-a.y0));
   for(const r of order){const p=pr([(r.x0+r.x1)/2,(r.y0+r.y1)/2,r.z+.2]);if(p[2]<5)continue;
     if(r.x1-r.x0<3)continue;
     const fs=Math.max(9,Math.min(12.5,260/p[2]*basis.F/Ht*1.9));
-    const txt=r.name.replace(/^([AB]): /,'$1 · ');ctx.font=`700 ${fs}px system-ui`;
+    const dim=(r.note.match(/^[~\d.]+\s*×\s*[~\d.]+ ft/)||r.note.match(/^\d+ × [~\d.]+ ft/)||[''])[0];
+    const parts=[];if(labelOn('lab'))parts.push(r.name.replace(/^([AB]): /,'$1 · '));if(labelOn('labDim')&&dim)parts.push(dim);
+    if(!parts.length)continue;
+    const txt=parts.join('  ');ctx.font=`700 ${fs}px system-ui`;
     const w=ctx.measureText(txt).width+10,h=fs+7,box=[p[0]-w/2,p[1]-h/2,p[0]+w/2,p[1]+h/2];
     if(placed.some(q=>box[0]<q[2]&&box[2]>q[0]&&box[1]<q[3]&&box[3]>q[1]))continue;
     placed.push(box);tag(p,txt,fs,ACC[r.u]);}
@@ -480,6 +496,7 @@ function tag(p,text,fs,col){
   ctx.fillStyle='#fff';ctx.fillText(text,p[0],p[1]+fs*.36);
 }
 function drawCompass(){
+  if(!labelOn('labLand'))return;
   const cx=34,cy=40,r=22;const f=basis.f;const ang=Math.atan2(f[0],f[1]); // rotate so north points as seen
   // north direction on screen
   const n=[basis.r[1],-basis.u[1]*0]; const sx=basis.r[1], sy=-(basis.u[1]);
@@ -511,7 +528,10 @@ function setMode(m){mode=m;Object.assign(cam,D[m]);cam.d*=fit();document.querySe
   info.textContent={ext:'Exterior V7 ONE FLOOR, NO STAIRS: two detached brother houses, 4 ft gap (16+4+16=36 ft assumed), white/black, plinth+ramp, full verandah with jali screen, wall lights, roof solar+terrace via ladder hatch; paved courtyard reserved 10 dhur unconfirmed. Road east. Final direction, geometry pending measurement.',f0:'Ground (only) floor V7: each house 16 ft wide — verandah, living ~10.7×13, kitchen-dining ~8.9×14, elders ~10.7×12 + attached bath, bedroom 2 ~7.1×14, common WC, pooja niche. No stairs. Tap a room.'}[m];
   rebuild()}
 document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-['lab','furn','facade','roofDetail'].forEach(id=>document.getElementById(id).onchange=()=>{rebuild()});
+['furn','facade','roofDetail'].forEach(id=>document.getElementById(id).onchange=()=>{rebuild()});
+const LABEL_IDS=['labAll','lab','labExt','labLand','labDim'];
+try{const saved=JSON.parse(localStorage.getItem('dollhouse-v7-labels')||'{}');LABEL_IDS.forEach(id=>{if(typeof saved[id]==='boolean')document.getElementById(id).checked=saved[id]})}catch(e){}
+LABEL_IDS.forEach(id=>document.getElementById(id).onchange=()=>{try{const o={};LABEL_IDS.forEach(i=>o[i]=document.getElementById(i).checked);localStorage.setItem('dollhouse-v7-labels',JSON.stringify(o))}catch(e){}draw()});
 document.getElementById('night').onchange=()=>draw();
 document.getElementById('sun').oninput=e=>{sunAz=e.target.value*Math.PI/180;draw()};
 
